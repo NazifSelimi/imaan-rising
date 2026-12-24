@@ -1,0 +1,315 @@
+{
+  "common": {
+    "appName": "ImaanRising",
+    "welcome": "Hoş Geldiniz",
+    "continue": "Devam",
+    "back": "Geri",
+    "next": "İleri",
+    "done": "Tamam",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "search": "Ara",
+    "loading": "Yükleniyor...",
+    "error": "Hata",
+    "retry": "Tekrar Dene",
+    "settings": "Ayarlar",
+    "home": "Ana Sayfa",
+    "today": "Bugün",
+    "yesterday": "Dün",
+    "tomorrow": "Yarın"
+  },
+  
+  "onboarding": {
+    "welcome": {
+      "title": "Esselamu Aleyküm",
+      "subtitle": "ImaanRising'e Hoş Geldiniz",
+      "description": "Manevi gelişim ve Allah ile bağlantı için yol arkadaşınız"
+    },
+    "language": {
+      "title": "Dilinizi Seçin",
+      "subtitle": "Tercih ettiğiniz dili seçin"
+    },
+    "gender": {
+      "title": "Deneyiminizi Kişiselleştirin",
+      "subtitle": "Bu, size uygun içerik ve kişiselleştirilmiş rehber sunmamıza yardımcı olur",
+      "male": "Kardeş",
+      "female": "Bacı",
+      "maleDescription": "Erkek kardeşler için özel İslami rehberlik",
+      "femaleDescription": "Kız kardeşler için özel İslami rehberlik"
+    },
+    "location": {
+      "title": "Konumunuzu Ayarlayın",
+      "subtitle": "Doğru namaz vakitleri için",
+      "detectLocation": "Konumumu Bul",
+      "enterManually": "Manuel Giriş",
+      "searching": "Konumunuz aranıyor...",
+      "locationFound": "Konum bulundu",
+      "permissionDenied": "Konum izni reddedildi. Lütfen şehrinizi manuel olarak girin."
+    },
+    "notifications": {
+      "title": "Bağlantıda Kalın",
+      "subtitle": "Namaz vakitleri için bildirimleri etkinleştirin",
+      "enable": "Bildirimleri Etkinleştir",
+      "skip": "Şimdilik Atla"
+    },
+    "complete": {
+      "title": "Hazırsınız!",
+      "subtitle": "Manevi yolculuğunuza başlayın",
+      "startButton": "Yolculuğa Başla"
+    }
+  },
+  
+  "tabs": {
+    "home": "Ana Sayfa",
+    "quran": "Kur'an",
+    "prayer": "Namaz",
+    "hadith": "Hadis",
+    "more": "Diğer"
+  },
+  
+  "home": {
+    "greeting": {
+      "morning": "Günaydın",
+      "afternoon": "İyi Günler",
+      "evening": "İyi Akşamlar"
+    },
+    "nextPrayer": "Sonraki Namaz",
+    "inTime": "{{time}} sonra",
+    "todayProgress": "Bugünkü İlerleme",
+    "ayahsRead": "{{count}} Ayet Okundu",
+    "dailyGoal": "Günlük Hedef: {{count}} Ayet",
+    "continueReading": "Okumaya Devam Et",
+    "dailyHadith": "Günün Hadisi",
+    "prayerTimes": "Namaz Vakitleri",
+    "quickActions": {
+      "title": "Hızlı Eylemler",
+      "quran": "Kur'an Oku",
+      "qibla": "Kıble Bul",
+      "tasbeeh": "Tesbih",
+      "duas": "Günlük Dualar"
+    },
+    "streak": {
+      "title": "Seriniz",
+      "days": "{{count}} gün",
+      "keepGoing": "Devam edin!"
+    },
+    "hasanat": {
+      "title": "Toplam Hasanat",
+      "earned": "{{count}} sevap kazanıldı"
+    }
+  },
+  
+  "quran": {
+    "title": "Kur'an-ı Kerim",
+    "surahList": "Sure Listesi",
+    "juzList": "Cüz Listesi",
+    "bookmarks": "Yer İmleri",
+    "lastRead": "Son Okunan",
+    "continueFrom": "{{surah}} - {{ayah}}. Ayetten Devam Et",
+    "searchPlaceholder": "Sure veya Ayet Ara...",
+    "surah": "Sure",
+    "ayah": "Ayet",
+    "ayahs": "Ayet",
+    "juz": "Cüz",
+    "page": "Sayfa",
+    "meccan": "Mekki",
+    "medinan": "Medeni",
+    "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+    "translation": "Meal",
+    "transliteration": "Okunuş",
+    "audio": "Ses",
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "playAll": "Tümünü Oynat",
+    "repeat": "Tekrarla",
+    "settings": {
+      "title": "Okuyucu Ayarları",
+      "fontSize": "Yazı Boyutu",
+      "showTranslation": "Meali Göster",
+      "showTransliteration": "Okunuşu Göster",
+      "reciter": "Okuyucu",
+      "translation": "Meal"
+    },
+    "bookmark": {
+      "add": "Yer İmi Ekle",
+      "remove": "Yer İmini Kaldır",
+      "addNote": "Not Ekle",
+      "noBookmarks": "Henüz yer imi yok",
+      "noBookmarksDesc": "Herhangi bir ayete yer imi simgesine dokunarak buraya kaydedin"
+    },
+    "progress": {
+      "title": "İlerlemeniz",
+      "completed": "%{{percentage}} Tamamlandı",
+      "totalAyahs": "{{total}} ayetten {{read}} okundu",
+      "completedSurahs": "{{count}} Sure Tamamlandı"
+    }
+  },
+  
+  "prayer": {
+    "title": "Namaz Vakitleri",
+    "fajr": "Sabah",
+    "sunrise": "Güneş",
+    "dhuhr": "Öğle",
+    "asr": "İkindi",
+    "maghrib": "Akşam",
+    "isha": "Yatsı",
+    "now": "Şimdi",
+    "upcoming": "Yaklaşan",
+    "passed": "Geçti",
+    "timeUntil": "{{prayer}} namazına {{time}}",
+    "tracker": {
+      "title": "Namaz Takibi",
+      "markComplete": "Kılındı",
+      "markIncomplete": "Kılınmadı",
+      "completed": "Tamamlandı",
+      "pending": "Bekliyor",
+      "todaysPrayers": "Bugünkü Namazlar",
+      "streak": "Namaz Serisi",
+      "streakDays": "{{count}} gün"
+    },
+    "qibla": {
+      "title": "Kıble Yönü",
+      "facing": "Kıbleye bakıyorsunuz",
+      "notFacing": "Kıbleye dönün",
+      "degrees": "Kuzeyden {{degrees}}°",
+      "distance": "Mekke'ye {{distance}} km",
+      "calibrate": "Pusulayı Kalibre Et"
+    },
+    "calendar": {
+      "title": "Namaz Takvimi",
+      "monthly": "Aylık Görünüm",
+      "hijriDate": "Hicri Tarih"
+    },
+    "settings": {
+      "title": "Namaz Ayarları",
+      "calculationMethod": "Hesaplama Yöntemi",
+      "notifications": "Namaz Bildirimleri",
+      "notificationTime": "{{minutes}} dakika önce bildir",
+      "adhanSound": "Ezan Sesi"
+    }
+  },
+  
+  "hadith": {
+    "title": "Hadis",
+    "collections": "Koleksiyonlar",
+    "bukhari": "Sahih-i Buhari",
+    "muslim": "Sahih-i Müslim",
+    "bukhariDesc": "En sahih hadis koleksiyonu",
+    "muslimDesc": "İkinci en sahih koleksiyon",
+    "books": "Kitaplar",
+    "hadithNumber": "Hadis #{{number}}",
+    "narrator": "Ravi",
+    "grade": "Derece",
+    "sahih": "Sahih",
+    "reference": "Kaynak",
+    "share": "Hadisi Paylaş",
+    "favorite": "Favorilere Ekle",
+    "daily": "Günün Hadisi",
+    "random": "Rastgele Hadis",
+    "search": "Hadis Ara",
+    "noResults": "Hadis bulunamadı",
+    "loadMore": "Daha Fazla Yükle"
+  },
+  
+  "tasbeeh": {
+    "title": "Tesbih Sayacı",
+    "count": "{{count}}",
+    "target": "Hedef: {{target}}",
+    "completed": "Tamamlandı!",
+    "reset": "Sıfırla",
+    "presets": "Hazır Ayarlar",
+    "custom": "Özel Zikir",
+    "afterPrayer": "Namaz Sonrası",
+    "morning": "Sabah Zikirleri",
+    "evening": "Akşam Zikirleri",
+    "history": "Geçmiş",
+    "totalToday": "Bugünkü Toplam: {{count}}"
+  },
+  
+  "names": {
+    "title": "Esmaül Hüsna",
+    "subtitle": "Allah'ın 99 İsmi",
+    "name": "İsim",
+    "meaning": "Anlam",
+    "learnMore": "Daha Fazla Öğren",
+    "playAudio": "Sesi Oynat"
+  },
+  
+  "duas": {
+    "title": "Günlük Dualar",
+    "categories": {
+      "morning": "Sabah Duaları",
+      "evening": "Akşam Duaları",
+      "sleep": "Uyumadan Önce",
+      "wakeUp": "Uyanınca",
+      "food": "Yemek ve İçecek",
+      "travel": "Yolculuk",
+      "mosque": "Cami",
+      "general": "Genel"
+    },
+    "arabic": "Arapça",
+    "transliteration": "Okunuş",
+    "translation": "Türkçe",
+    "source": "Kaynak"
+  },
+  
+  "calendar": {
+    "title": "İslami Takvim",
+    "hijri": "Hicri Takvim",
+    "gregorian": "Miladi",
+    "today": "Bugün",
+    "importantDates": "Önemli Günler",
+    "months": {
+      "1": "Muharrem",
+      "2": "Safer",
+      "3": "Rebiülevvel",
+      "4": "Rebiülahir",
+      "5": "Cemaziyelevvel",
+      "6": "Cemaziyelahir",
+      "7": "Recep",
+      "8": "Şaban",
+      "9": "Ramazan",
+      "10": "Şevval",
+      "11": "Zilkade",
+      "12": "Zilhicce"
+    }
+  },
+  
+  "settings": {
+    "title": "Ayarlar",
+    "profile": "Profil",
+    "language": "Dil",
+    "theme": "Tema",
+    "themeOptions": {
+      "light": "Açık",
+      "dark": "Koyu",
+      "system": "Sistem"
+    },
+    "notifications": "Bildirimler",
+    "prayerNotifications": "Namaz Bildirimleri",
+    "dailyReminder": "Günlük Hatırlatıcı",
+    "location": "Konum",
+    "updateLocation": "Konumu Güncelle",
+    "calculationMethod": "Hesaplama Yöntemi",
+    "about": "Hakkında",
+    "version": "Sürüm",
+    "privacy": "Gizlilik Politikası",
+    "terms": "Kullanım Şartları",
+    "contact": "Bize Ulaşın",
+    "rateApp": "Uygulamayı Değerlendir",
+    "share": "Arkadaşlarla Paylaş",
+    "resetData": "Tüm Verileri Sıfırla",
+    "resetWarning": "Bu, tüm ilerlemenizi ve ayarlarınızı silecektir"
+  },
+  
+  "errors": {
+    "network": "Ağ hatası. Lütfen bağlantınızı kontrol edin.",
+    "server": "Sunucu hatası. Lütfen daha sonra tekrar deneyin.",
+    "location": "Konumunuz alınamadı.",
+    "permission": "İzin reddedildi.",
+    "notFound": "Bulunamadı.",
+    "generic": "Bir şeyler yanlış gitti. Lütfen tekrar deneyin."
+  }
+}

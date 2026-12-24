@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "ImaanRising",
+    "slug": "imaan-rising",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "imaanrising",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1B4332"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.imaanrising.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "ImaanRising needs your location to calculate accurate prayer times and Qibla direction for your area.",
+        "NSLocationAlwaysUsageDescription": "ImaanRising needs your location to send prayer time notifications even when the app is closed."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1B4332"
+      },
+      "package": "com.imaanrising.app",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "POST_NOTIFICATIONS",
+        "VIBRATE",
+        "RECEIVE_BOOT_COMPLETED"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-localization",
+      "expo-notifications",
+      "expo-audio"
+    ]
+  }
+}

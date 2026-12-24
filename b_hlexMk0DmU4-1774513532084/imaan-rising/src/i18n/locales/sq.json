@@ -1,0 +1,315 @@
+{
+  "common": {
+    "appName": "ImaanRising",
+    "welcome": "Mirë se vini",
+    "continue": "Vazhdo",
+    "back": "Prapa",
+    "next": "Tjetri",
+    "done": "Përfundo",
+    "save": "Ruaj",
+    "cancel": "Anulo",
+    "delete": "Fshij",
+    "edit": "Ndrysho",
+    "search": "Kërko",
+    "loading": "Duke ngarkuar...",
+    "error": "Gabim",
+    "retry": "Provo përsëri",
+    "settings": "Cilësimet",
+    "home": "Ballina",
+    "today": "Sot",
+    "yesterday": "Dje",
+    "tomorrow": "Nesër"
+  },
+  
+  "onboarding": {
+    "welcome": {
+      "title": "Esselamu Alejkum",
+      "subtitle": "Mirë se vini në ImaanRising",
+      "description": "Shoqëruesi juaj për rritje shpirtërore dhe lidhje me Allahun"
+    },
+    "language": {
+      "title": "Zgjidhni Gjuhën",
+      "subtitle": "Zgjidhni gjuhën tuaj të preferuar"
+    },
+    "gender": {
+      "title": "Personalizoni Përvojën Tuaj",
+      "subtitle": "Kjo na ndihmon të ofrojmë përmbajtje relevante dhe udhëzues të personalizuar",
+      "male": "Vëlla",
+      "female": "Motër",
+      "maleDescription": "Udhëzime islame të përshtatura për vëllezër",
+      "femaleDescription": "Udhëzime islame të përshtatura për motra"
+    },
+    "location": {
+      "title": "Vendosni Vendndodhjen",
+      "subtitle": "Për kohët e sakta të namazit",
+      "detectLocation": "Zbulo Vendndodhjen Time",
+      "enterManually": "Shkruaj Manualisht",
+      "searching": "Duke kërkuar vendndodhjen tuaj...",
+      "locationFound": "Vendndodhja u gjet",
+      "permissionDenied": "Leja për vendndodhje u refuzua. Ju lutem shkruani qytetin manualisht."
+    },
+    "notifications": {
+      "title": "Qëndroni të Lidhur",
+      "subtitle": "Aktivizoni njoftimet për kohët e namazit",
+      "enable": "Aktivizo Njoftimet",
+      "skip": "Kalo tani"
+    },
+    "complete": {
+      "title": "Jeni Gati!",
+      "subtitle": "Filloni udhëtimin tuaj shpirtëror",
+      "startButton": "Fillo Udhëtimin"
+    }
+  },
+  
+  "tabs": {
+    "home": "Ballina",
+    "quran": "Kurani",
+    "prayer": "Namazi",
+    "hadith": "Hadithi",
+    "more": "Më shumë"
+  },
+  
+  "home": {
+    "greeting": {
+      "morning": "Mirëmëngjes",
+      "afternoon": "Mirëdita",
+      "evening": "Mirëmbrëma"
+    },
+    "nextPrayer": "Namazi i Ardhshëm",
+    "inTime": "për {{time}}",
+    "todayProgress": "Progresi i Sotëm",
+    "ayahsRead": "{{count}} Ajete të Lexuara",
+    "dailyGoal": "Qëllimi Ditor: {{count}} Ajete",
+    "continueReading": "Vazhdo Leximin",
+    "dailyHadith": "Hadithi i Ditës",
+    "prayerTimes": "Kohët e Namazit",
+    "quickActions": {
+      "title": "Veprime të Shpejta",
+      "quran": "Lexo Kuranin",
+      "qibla": "Gjej Kiblen",
+      "tasbeeh": "Tesbihe",
+      "duas": "Duatë Ditore"
+    },
+    "streak": {
+      "title": "Seria Juaj",
+      "days": "{{count}} ditë",
+      "keepGoing": "Vazhdo kështu!"
+    },
+    "hasanat": {
+      "title": "Hasanate Totale",
+      "earned": "{{count}} shpërblime të fituara"
+    }
+  },
+  
+  "quran": {
+    "title": "Kurani Famëlartë",
+    "surahList": "Lista e Sureve",
+    "juzList": "Lista e Xhuzeve",
+    "bookmarks": "Shënimet",
+    "lastRead": "Leximi i Fundit",
+    "continueFrom": "Vazhdo nga {{surah}} - Ajeti {{ayah}}",
+    "searchPlaceholder": "Kërko Sure ose Ajet...",
+    "surah": "Sure",
+    "ayah": "Ajet",
+    "ayahs": "Ajete",
+    "juz": "Xhuz",
+    "page": "Faqe",
+    "meccan": "Mekase",
+    "medinan": "Medinase",
+    "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+    "translation": "Përkthimi",
+    "transliteration": "Transliterimi",
+    "audio": "Audio",
+    "play": "Luaj",
+    "pause": "Ndalo",
+    "playAll": "Luaj të Gjitha",
+    "repeat": "Përsërit",
+    "settings": {
+      "title": "Cilësimet e Lexuesit",
+      "fontSize": "Madhësia e Fontit",
+      "showTranslation": "Shfaq Përkthimin",
+      "showTransliteration": "Shfaq Transliterimin",
+      "reciter": "Lexuesi",
+      "translation": "Përkthimi"
+    },
+    "bookmark": {
+      "add": "Shto Shënim",
+      "remove": "Hiq Shënimin",
+      "addNote": "Shto Shënim",
+      "noBookmarks": "Nuk ka shënime ende",
+      "noBookmarksDesc": "Prek ikonën e shënimit në çdo ajet për ta ruajtur këtu"
+    },
+    "progress": {
+      "title": "Progresi Juaj",
+      "completed": "{{percentage}}% i Kompletuar",
+      "totalAyahs": "{{read}} nga {{total}} Ajete",
+      "completedSurahs": "{{count}} Sure të Kompletuara"
+    }
+  },
+  
+  "prayer": {
+    "title": "Kohët e Namazit",
+    "fajr": "Sabahu",
+    "sunrise": "Lindja e Diellit",
+    "dhuhr": "Dreka",
+    "asr": "Ikindia",
+    "maghrib": "Akshami",
+    "isha": "Jacia",
+    "now": "Tani",
+    "upcoming": "Ardhshëm",
+    "passed": "Kaluar",
+    "timeUntil": "{{time}} deri në {{prayer}}",
+    "tracker": {
+      "title": "Ndjekësi i Namazit",
+      "markComplete": "Shëno si Falur",
+      "markIncomplete": "Shëno si Jo Falur",
+      "completed": "Kompletuar",
+      "pending": "Në pritje",
+      "todaysPrayers": "Namazet e Sotme",
+      "streak": "Seria e Namazit",
+      "streakDays": "{{count}} ditë"
+    },
+    "qibla": {
+      "title": "Drejtimi i Kibles",
+      "facing": "Jeni duke shikuar Kiblen",
+      "notFacing": "Kthehuni drejt Kibles",
+      "degrees": "{{degrees}}° nga Veriu",
+      "distance": "{{distance}} km deri në Mekë",
+      "calibrate": "Kalibro Busullën"
+    },
+    "calendar": {
+      "title": "Kalendari i Namazit",
+      "monthly": "Pamja Mujore",
+      "hijriDate": "Data Hixhriane"
+    },
+    "settings": {
+      "title": "Cilësimet e Namazit",
+      "calculationMethod": "Metoda e Llogaritjes",
+      "notifications": "Njoftimet e Namazit",
+      "notificationTime": "Njofto {{minutes}} minuta para",
+      "adhanSound": "Zëri i Ezanit"
+    }
+  },
+  
+  "hadith": {
+    "title": "Hadithi",
+    "collections": "Koleksionet",
+    "bukhari": "Sahih el-Buhari",
+    "muslim": "Sahih Muslim",
+    "bukhariDesc": "Koleksioni më autentik i Haditheve",
+    "muslimDesc": "Koleksioni i dytë më autentik",
+    "books": "Librat",
+    "hadithNumber": "Hadithi #{{number}}",
+    "narrator": "Transmetuesi",
+    "grade": "Grada",
+    "sahih": "Sahih (Autentik)",
+    "reference": "Referenca",
+    "share": "Shpërndaj Hadithin",
+    "favorite": "Shto te Favoritet",
+    "daily": "Hadithi i Ditës",
+    "random": "Hadith i Rastësishëm",
+    "search": "Kërko Hadith",
+    "noResults": "Nuk u gjet asnjë hadith",
+    "loadMore": "Ngarko Më Shumë"
+  },
+  
+  "tasbeeh": {
+    "title": "Numëruesi i Tesbiheve",
+    "count": "{{count}}",
+    "target": "Qëllimi: {{target}}",
+    "completed": "Kompletuar!",
+    "reset": "Rifillo",
+    "presets": "Paracaktimet",
+    "custom": "Dhikr i Personalizuar",
+    "afterPrayer": "Pas Namazit",
+    "morning": "Dhikri i Mëngjesit",
+    "evening": "Dhikri i Mbrëmjes",
+    "history": "Historia",
+    "totalToday": "Totali i Sotëm: {{count}}"
+  },
+  
+  "names": {
+    "title": "99 Emrat e Allahut",
+    "subtitle": "Esma ul Husna",
+    "name": "Emri",
+    "meaning": "Kuptimi",
+    "learnMore": "Mëso Më Shumë",
+    "playAudio": "Luaj Audion"
+  },
+  
+  "duas": {
+    "title": "Duatë Ditore",
+    "categories": {
+      "morning": "Duatë e Mëngjesit",
+      "evening": "Duatë e Mbrëmjes",
+      "sleep": "Para Gjumit",
+      "wakeUp": "Kur Zgjohesh",
+      "food": "Ushqimi dhe Pija",
+      "travel": "Udhëtimi",
+      "mosque": "Xhamia",
+      "general": "Të Përgjithshme"
+    },
+    "arabic": "Arabisht",
+    "transliteration": "Transliterimi",
+    "translation": "Përkthimi",
+    "source": "Burimi"
+  },
+  
+  "calendar": {
+    "title": "Kalendari Islam",
+    "hijri": "Kalendari Hixhrian",
+    "gregorian": "Gregorian",
+    "today": "Sot",
+    "importantDates": "Datat e Rëndësishme",
+    "months": {
+      "1": "Muharrem",
+      "2": "Sefer",
+      "3": "Rebiul Evvel",
+      "4": "Rebiul Ahir",
+      "5": "Xhumadel Ula",
+      "6": "Xhumadel Ahire",
+      "7": "Rexheb",
+      "8": "Shaban",
+      "9": "Ramazan",
+      "10": "Shevval",
+      "11": "Dhul Kade",
+      "12": "Dhul Hixhe"
+    }
+  },
+  
+  "settings": {
+    "title": "Cilësimet",
+    "profile": "Profili",
+    "language": "Gjuha",
+    "theme": "Tema",
+    "themeOptions": {
+      "light": "E Ndritshme",
+      "dark": "E Errët",
+      "system": "Sistemi"
+    },
+    "notifications": "Njoftimet",
+    "prayerNotifications": "Njoftimet e Namazit",
+    "dailyReminder": "Përkujtimi Ditor",
+    "location": "Vendndodhja",
+    "updateLocation": "Përditëso Vendndodhjen",
+    "calculationMethod": "Metoda e Llogaritjes",
+    "about": "Rreth",
+    "version": "Versioni",
+    "privacy": "Politika e Privatësisë",
+    "terms": "Kushtet e Shërbimit",
+    "contact": "Na Kontaktoni",
+    "rateApp": "Vlerëso Aplikacionin",
+    "share": "Shpërndaj me Miqtë",
+    "resetData": "Rifillo të Gjitha të Dhënat",
+    "resetWarning": "Kjo do të fshijë të gjithë progresin dhe cilësimet tuaja"
+  },
+  
+  "errors": {
+    "network": "Gabim rrjeti. Ju lutem kontrolloni lidhjen tuaj.",
+    "server": "Gabim serveri. Ju lutem provoni më vonë.",
+    "location": "Nuk mund të merrnim vendndodhjen tuaj.",
+    "permission": "Leja u refuzua.",
+    "notFound": "Nuk u gjet.",
+    "generic": "Diçka shkoi keq. Ju lutem provoni përsëri."
+  }
+}

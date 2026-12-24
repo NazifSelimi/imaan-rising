@@ -1,0 +1,315 @@
+{
+  "common": {
+    "appName": "ImaanRising",
+    "welcome": "Welcome",
+    "continue": "Continue",
+    "back": "Back",
+    "next": "Next",
+    "done": "Done",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search",
+    "loading": "Loading...",
+    "error": "Error",
+    "retry": "Retry",
+    "settings": "Settings",
+    "home": "Home",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "tomorrow": "Tomorrow"
+  },
+  
+  "onboarding": {
+    "welcome": {
+      "title": "Assalamu Alaikum",
+      "subtitle": "Welcome to ImaanRising",
+      "description": "Your companion for spiritual growth and connection with Allah"
+    },
+    "language": {
+      "title": "Choose Your Language",
+      "subtitle": "Select your preferred language"
+    },
+    "gender": {
+      "title": "Personalize Your Experience",
+      "subtitle": "This helps us provide relevant content and a personalized guide",
+      "male": "Brother",
+      "female": "Sister",
+      "maleDescription": "Islamic guidance tailored for brothers",
+      "femaleDescription": "Islamic guidance tailored for sisters"
+    },
+    "location": {
+      "title": "Set Your Location",
+      "subtitle": "For accurate prayer times",
+      "detectLocation": "Detect My Location",
+      "enterManually": "Enter Manually",
+      "searching": "Finding your location...",
+      "locationFound": "Location found",
+      "permissionDenied": "Location permission denied. Please enter your city manually."
+    },
+    "notifications": {
+      "title": "Stay Connected",
+      "subtitle": "Enable notifications for prayer times",
+      "enable": "Enable Notifications",
+      "skip": "Skip for now"
+    },
+    "complete": {
+      "title": "You're All Set!",
+      "subtitle": "Begin your spiritual journey",
+      "startButton": "Start Your Journey"
+    }
+  },
+  
+  "tabs": {
+    "home": "Home",
+    "quran": "Quran",
+    "prayer": "Prayer",
+    "hadith": "Hadith",
+    "more": "More"
+  },
+  
+  "home": {
+    "greeting": {
+      "morning": "Good Morning",
+      "afternoon": "Good Afternoon",
+      "evening": "Good Evening"
+    },
+    "nextPrayer": "Next Prayer",
+    "inTime": "in {{time}}",
+    "todayProgress": "Today's Progress",
+    "ayahsRead": "{{count}} Ayahs Read",
+    "dailyGoal": "Daily Goal: {{count}} Ayahs",
+    "continueReading": "Continue Reading",
+    "dailyHadith": "Hadith of the Day",
+    "prayerTimes": "Prayer Times",
+    "quickActions": {
+      "title": "Quick Actions",
+      "quran": "Read Quran",
+      "qibla": "Find Qibla",
+      "tasbeeh": "Tasbeeh",
+      "duas": "Daily Duas"
+    },
+    "streak": {
+      "title": "Your Streak",
+      "days": "{{count}} days",
+      "keepGoing": "Keep going!"
+    },
+    "hasanat": {
+      "title": "Total Hasanat",
+      "earned": "{{count}} rewards earned"
+    }
+  },
+  
+  "quran": {
+    "title": "The Holy Quran",
+    "surahList": "Surah List",
+    "juzList": "Juz List",
+    "bookmarks": "Bookmarks",
+    "lastRead": "Last Read",
+    "continueFrom": "Continue from {{surah}} - Ayah {{ayah}}",
+    "searchPlaceholder": "Search Surah or Ayah...",
+    "surah": "Surah",
+    "ayah": "Ayah",
+    "ayahs": "Ayahs",
+    "juz": "Juz",
+    "page": "Page",
+    "meccan": "Meccan",
+    "medinan": "Medinan",
+    "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+    "translation": "Translation",
+    "transliteration": "Transliteration",
+    "audio": "Audio",
+    "play": "Play",
+    "pause": "Pause",
+    "playAll": "Play All",
+    "repeat": "Repeat",
+    "settings": {
+      "title": "Reader Settings",
+      "fontSize": "Font Size",
+      "showTranslation": "Show Translation",
+      "showTransliteration": "Show Transliteration",
+      "reciter": "Reciter",
+      "translation": "Translation"
+    },
+    "bookmark": {
+      "add": "Add Bookmark",
+      "remove": "Remove Bookmark",
+      "addNote": "Add Note",
+      "noBookmarks": "No bookmarks yet",
+      "noBookmarksDesc": "Tap the bookmark icon on any verse to save it here"
+    },
+    "progress": {
+      "title": "Your Progress",
+      "completed": "{{percentage}}% Complete",
+      "totalAyahs": "{{read}} of {{total}} Ayahs",
+      "completedSurahs": "{{count}} Surahs Completed"
+    }
+  },
+  
+  "prayer": {
+    "title": "Prayer Times",
+    "fajr": "Fajr",
+    "sunrise": "Sunrise",
+    "dhuhr": "Dhuhr",
+    "asr": "Asr",
+    "maghrib": "Maghrib",
+    "isha": "Isha",
+    "now": "Now",
+    "upcoming": "Upcoming",
+    "passed": "Passed",
+    "timeUntil": "{{time}} until {{prayer}}",
+    "tracker": {
+      "title": "Prayer Tracker",
+      "markComplete": "Mark as Prayed",
+      "markIncomplete": "Mark as Not Prayed",
+      "completed": "Completed",
+      "pending": "Pending",
+      "todaysPrayers": "Today's Prayers",
+      "streak": "Prayer Streak",
+      "streakDays": "{{count}} days"
+    },
+    "qibla": {
+      "title": "Qibla Direction",
+      "facing": "You are facing the Qibla",
+      "notFacing": "Turn to face the Qibla",
+      "degrees": "{{degrees}}° from North",
+      "distance": "{{distance}} km to Makkah",
+      "calibrate": "Calibrate Compass"
+    },
+    "calendar": {
+      "title": "Prayer Calendar",
+      "monthly": "Monthly View",
+      "hijriDate": "Hijri Date"
+    },
+    "settings": {
+      "title": "Prayer Settings",
+      "calculationMethod": "Calculation Method",
+      "notifications": "Prayer Notifications",
+      "notificationTime": "Notify {{minutes}} minutes before",
+      "adhanSound": "Adhan Sound"
+    }
+  },
+  
+  "hadith": {
+    "title": "Hadith",
+    "collections": "Collections",
+    "bukhari": "Sahih al-Bukhari",
+    "muslim": "Sahih Muslim",
+    "bukhariDesc": "The most authentic collection of Hadith",
+    "muslimDesc": "The second most authentic collection",
+    "books": "Books",
+    "hadithNumber": "Hadith #{{number}}",
+    "narrator": "Narrator",
+    "grade": "Grade",
+    "sahih": "Sahih (Authentic)",
+    "reference": "Reference",
+    "share": "Share Hadith",
+    "favorite": "Add to Favorites",
+    "daily": "Hadith of the Day",
+    "random": "Random Hadith",
+    "search": "Search Hadith",
+    "noResults": "No hadith found",
+    "loadMore": "Load More"
+  },
+  
+  "tasbeeh": {
+    "title": "Tasbeeh Counter",
+    "count": "{{count}}",
+    "target": "Target: {{target}}",
+    "completed": "Completed!",
+    "reset": "Reset",
+    "presets": "Presets",
+    "custom": "Custom Dhikr",
+    "afterPrayer": "After Prayer",
+    "morning": "Morning Adhkar",
+    "evening": "Evening Adhkar",
+    "history": "History",
+    "totalToday": "Today's Total: {{count}}"
+  },
+  
+  "names": {
+    "title": "99 Names of Allah",
+    "subtitle": "Asma ul Husna",
+    "name": "Name",
+    "meaning": "Meaning",
+    "learnMore": "Learn More",
+    "playAudio": "Play Audio"
+  },
+  
+  "duas": {
+    "title": "Daily Duas",
+    "categories": {
+      "morning": "Morning Duas",
+      "evening": "Evening Duas",
+      "sleep": "Before Sleep",
+      "wakeUp": "Upon Waking",
+      "food": "Food & Drink",
+      "travel": "Travel",
+      "mosque": "Mosque",
+      "general": "General"
+    },
+    "arabic": "Arabic",
+    "transliteration": "Transliteration",
+    "translation": "Translation",
+    "source": "Source"
+  },
+  
+  "calendar": {
+    "title": "Islamic Calendar",
+    "hijri": "Hijri Calendar",
+    "gregorian": "Gregorian",
+    "today": "Today",
+    "importantDates": "Important Dates",
+    "months": {
+      "1": "Muharram",
+      "2": "Safar",
+      "3": "Rabi al-Awwal",
+      "4": "Rabi al-Thani",
+      "5": "Jumada al-Awwal",
+      "6": "Jumada al-Thani",
+      "7": "Rajab",
+      "8": "Shaban",
+      "9": "Ramadan",
+      "10": "Shawwal",
+      "11": "Dhul Qadah",
+      "12": "Dhul Hijjah"
+    }
+  },
+  
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "language": "Language",
+    "theme": "Theme",
+    "themeOptions": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "notifications": "Notifications",
+    "prayerNotifications": "Prayer Notifications",
+    "dailyReminder": "Daily Reminder",
+    "location": "Location",
+    "updateLocation": "Update Location",
+    "calculationMethod": "Calculation Method",
+    "about": "About",
+    "version": "Version",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "contact": "Contact Us",
+    "rateApp": "Rate the App",
+    "share": "Share with Friends",
+    "resetData": "Reset All Data",
+    "resetWarning": "This will delete all your progress and settings"
+  },
+  
+  "errors": {
+    "network": "Network error. Please check your connection.",
+    "server": "Server error. Please try again later.",
+    "location": "Could not get your location.",
+    "permission": "Permission denied.",
+    "notFound": "Not found.",
+    "generic": "Something went wrong. Please try again."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "imaan-rising",
+  "private": true,
+  "scripts": {
+    "install:web": "cd apps/web && npm install",
+    "install:mobile": "cd apps/mobile && npm install",
+    "dev:web": "cd apps/web && npm run dev",
+    "build:web": "cd apps/web && npm run build",
+    "dev:mobile": "cd apps/mobile && npm run start",
+    "web:mobile": "cd apps/mobile && npm run web",
+    "serve:api": "cd apps/api && php artisan serve --host=0.0.0.0 --port=8000",
+    "test:api": "composer test --working-dir=apps/api"
+  }
+}
