@@ -1,122 +1,39 @@
-import { useMemo, useState } from "react";
-import axios from "axios";
+import { useState } from "react";
 
-type HealthResponse = {
-  ok: boolean;
-  app: string;
-  environment: string;
-  version: string;
-  timestamp: string;
-};
+const prayers = [
+  { name: "Fajr", time: "05:42", state: "done", icon: "☾" },
+  { name: "Sunrise", time: "07:06", state: "soon", icon: "☀" },
+  { name: "Dhuhr", time: "11:42", state: "next", icon: "◐" },
+  { name: "Asr", time: "14:02", state: "", icon: "◒" },
+  { name: "Maghrib", time: "16:20", state: "", icon: "◓" },
+  { name: "Isha", time: "17:45", state: "", icon: "☾" },
+];
 
-const defaultApiBaseUrl =
-  typeof window === "undefined"
-    ? "http://127.0.0.1:8000/api"
-    : `${window.location.protocol}//${window.location.hostname}:8000/api`;
-
-const apiBaseUrl = import.meta.env.VITE_API_URL ?? defaultApiBaseUrl;
-
-const surfaces = [
-  {
-    title: "React web",
-    command: "npm run dev:web",
-    text: "Use this for browser QA, backend smoke checks, and product messaging.",
-  },
-  {
-    title: "Expo mobile",
-    command: "npm run dev:mobile",
-    text: "Use QR testing on a real phone, plus Expo web when you want a second surface.",
-  },
-  {
-    title: "Laravel API",
-    command: "npm run serve:api",
-    text: "Use this as the single backend for both the web and mobile apps.",
-  },
+const verses = [
+  { arabic: "وَمَن يَتَوَكَّلْ عَلَى ٱللَّهِ فَهُوَ حَسْبُهُۥ", translation: "And whoever relies upon Allah — then He is sufficient for them.", source: "Qur'an 65:3" },
+  { arabic: "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا", translation: "Indeed, with hardship comes ease.", source: "Qur'an 94:6" },
 ];
 
 export default function App() {
-  const [health, setHealth] = useState<HealthResponse | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const healthUrl = useMemo(() => `${apiBaseUrl}/health`, []);
-
-  const checkApi = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const response = await axios.get<HealthResponse>(healthUrl);
-      setHealth(response.data);
-    } catch (requestError) {
-      if (axios.isAxiosError(requestError)) {
-        setError(requestError.message);
-      } else {
-        setError("Unable to reach the API.");
-      }
-    } finally {
-      setLoading(false);
-    }
-  };
+  const [tasbeeh, setTasbeeh] = useState(33);
+  const [prayed, setPrayed] = useState<string[]>(["Fajr"]);
+  const [verse, setVerse] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const togglePrayer = (name: string) => setPrayed((current) => current.includes(name) ? current.filter((item) => item !== name) : [...current, name]);
 
   return (
-    <main className="shell">
-      <section className="hero">
-        <p className="eyebrow">React + React Native + Laravel</p>
-        <h1>Next.js and V0 scaffolding have been removed from the web stack.</h1>
-        <p className="lede">
-          The project now centers on a plain React web app, an Expo mobile app,
-          and a Laravel API. That makes testing cleaner across browser and phone
-          without carrying framework-specific code you do not want.
-        </p>
-      </section>
-
-      <section className="grid">
-        {surfaces.map((surface) => (
-          <article className="card" key={surface.title}>
-            <p className="label">{surface.title}</p>
-            <p>{surface.text}</p>
-            <code>{surface.command}</code>
-          </article>
-        ))}
-      </section>
-
-      <section className="split">
-        <article className="card accent">
-          <p className="label">Shared API target</p>
-          <h2>{apiBaseUrl}</h2>
-          <p>
-            Keep the React web app and Expo app pointed at the same Laravel base
-            URL while you test features and connectivity.
-          </p>
-          <button className="button" onClick={checkApi} type="button">
-            {loading ? "Checking..." : "Check API health"}
-          </button>
-          {health ? (
-            <div className="status success">
-              <strong>Backend connected</strong>
-              <span>Environment: {health.environment}</span>
-              <span>Version: {health.version}</span>
-              <span>Timestamp: {health.timestamp}</span>
-            </div>
-          ) : null}
-          {error ? (
-            <div className="status error">
-              <strong>Backend not reachable yet</strong>
-              <span>{error}</span>
-            </div>
-          ) : null}
-        </article>
-
-        <article className="card">
-          <p className="label">Testing checklist</p>
-          <ul className="checklist">
-            <li>Start Laravel and confirm <code>/api/health</code> returns JSON.</li>
-            <li>Open the React app in a browser and run the health check.</li>
-            <li>Run Expo, scan the QR code on your phone, and verify the same health check there.</li>
-            <li>Press <code>w</code> in Expo when you want the mobile app in a browser too.</li>
-          </ul>
-        </article>
-      </section>
-    </main>
+    <div className="app-shell">
+      <header className="topbar"><a className="brand" href="#home"><span className="brand-mark">✦</span><span>imaan<span>rising</span></span></a><button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">☰</button><nav className={menuOpen ? "nav open" : "nav"}><a className="active" href="#today">Today</a><a href="#prayer">Prayer</a><a href="#quran">Qur'an</a><a href="#more">More</a></nav><button className="profile" aria-label="Your profile">A</button></header>
+      <main id="home">
+        <section className="welcome" id="today"><div><p className="overline">TUESDAY, 24 DECEMBER</p><h1>As-salamu alaykum, <em>Amal.</em></h1><p className="intro">A little intention, a little presence. Your day is already full of openings for good.</p></div><div className="streak-card"><span className="streak-icon">✺</span><div><strong>12 day streak</strong><small>Keep your light on</small></div></div></section>
+        <section className="next-prayer" id="prayer"><div className="prayer-glow" /><div className="next-copy"><p className="overline light">UP NEXT · SKOPJE</p><h2>Dhuhr <span>in 01:24:08</span></h2><p>11:42 AM · Hanafi calculation</p></div><button className="reminder"><span>♧</span> Reminder on</button><div className="prayer-list">{prayers.map((prayer) => { const complete = prayed.includes(prayer.name); return <button key={prayer.name} className={`prayer-item ${prayer.state} ${complete ? "complete" : ""}`} onClick={() => togglePrayer(prayer.name)}><span className="prayer-symbol">{complete ? "✓" : prayer.icon}</span><span className="prayer-name">{prayer.name}</span><span className="prayer-time">{prayer.time}</span></button>; })}</div></section>
+        <section className="content-grid">
+          <article className="verse-card" id="quran"><div className="card-heading"><p className="overline">A VERSE FOR TODAY</p><button onClick={() => setVerse((verse + 1) % verses.length)} aria-label="Show another verse">↻</button></div><p className="arabic">{verses[verse].arabic}</p><p className="translation">“{verses[verse].translation}”</p><p className="source">{verses[verse].source}</p><div className="ornament">❋</div></article>
+          <article className="tasbeeh-card"><p className="overline">DHIKR MOMENT</p><div className="tasbeeh-body"><button className="counter" onClick={() => setTasbeeh((tasbeeh + 1) % 100)} aria-label="Increase tasbeeh count"><span>{tasbeeh}</span><small>tap to count</small></button><div><h3>SubhanAllah</h3><p>Glory be to Allah</p><div className="progress"><i style={{ width: `${tasbeeh}%` }} /></div><small>{tasbeeh} of 100</small></div></div></article>
+          <article className="journey-card" id="more"><div><p className="overline">YOUR JOURNEY</p><h3>Small steps, lasting light.</h3><p className="muted">You’ve shown up 5 times this week.</p></div><div className="week"><span className="filled">M</span><span className="filled">T</span><span className="filled">W</span><span className="today">T</span><span>F</span><span>S</span><span>S</span></div></article>
+          <article className="continue-card"><div className="book-icon">۞</div><div><p className="overline">CONTINUE READING</p><h3>Al-Baqarah</h3><p className="muted">Ayah 21 of 286</p></div><button className="read-button">Read</button></article>
+        </section>
+      </main><footer>Made for a more present day <span>✦</span></footer>
+    </div>
   );
 }

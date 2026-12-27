@@ -16,7 +16,6 @@ class HealthCheckTest extends TestCase
                 'ok',
                 'app',
                 'environment',
-                'version',
                 'timestamp',
             ])
             ->assertJson([

@@ -1,337 +1,200 @@
 {
   "common": {
-    "appName": "ImaanRising",
-    "welcome": "Hoş Geldiniz",
     "continue": "Devam",
     "back": "Geri",
     "previous": "Önceki",
     "next": "İleri",
     "done": "Tamam",
-    "save": "Kaydet",
     "cancel": "İptal",
-    "delete": "Sil",
-    "edit": "Düzenle",
-    "search": "Ara",
     "noResults": "Sonuç bulunamadı",
     "loading": "Yükleniyor...",
-    "error": "Hata",
     "retry": "Tekrar Dene",
-    "settings": "Ayarlar",
-    "home": "Ana Sayfa",
     "today": "Bugün",
-    "yesterday": "Dün",
     "tomorrow": "Yarın",
-    "sharedVia": "ImaanRising ile paylaşıldı"
+    "sharedVia": "Imaan Rising ile paylaşıldı",
+    "copy": "Kopyala",
+    "share": "Paylaş",
+    "now": "Namaz vaktinde",
+    "male": "Erkek kardeş",
+    "female": "Kız kardeş",
+    "close": "Kapat",
+    "all": "Tümü",
+    "offline": "Çevrimdışısınız. Bu bölüm internet gerektirir."
   },
   "support": {
     "favoritesTitle": "Favoriler",
-    "savedHadith": "{{count}} kaydedilmiş hadis",
     "noFavorites": "Henüz favori yok.",
-    "historyTitle": "Geçmiş",
-    "recentReads": "{{count}} son okuma",
     "noReadingHistory": "Henüz okuma geçmişi yok.",
-    "randomHadithTitle": "Rastgele Hadis",
-    "loadAnother": "Bir Tane Daha Yükle",
-    "searchHadithTitle": "Hadis Ara",
     "searchHadithPlaceholder": "Hadis metni ara",
     "noSearchResults": "Aramanızla eşleşen hadis bulunamadı.",
-    "searchCollectionsPrompt": "Buhari ve Müslim içinde arayın.",
     "tasbeehHistoryTitle": "Tesbih Geçmişi",
-    "completedSessions": "{{count}} tamamlanan oturum",
     "noTasbeehSessions": "Henüz tesbih oturumu yok."
   },
-  
   "onboarding": {
-    "welcome": {
-      "title": "Esselamu Aleyküm",
-      "subtitle": "ImaanRising'e Hoş Geldiniz",
-      "description": "Manevi gelişim ve Allah ile bağlantı için yol arkadaşınız"
-    },
-    "language": {
-      "title": "Dilinizi Seçin",
-      "subtitle": "Tercih ettiğiniz dili seçin"
-    },
-    "gender": {
-      "title": "Deneyiminizi Kişiselleştirin",
-      "subtitle": "Bu, size uygun içerik ve kişiselleştirilmiş rehber sunmamıza yardımcı olur",
-      "male": "Kardeş",
-      "female": "Bacı",
-      "maleDescription": "Erkek kardeşler için özel İslami rehberlik",
-      "femaleDescription": "Kız kardeşler için özel İslami rehberlik"
-    },
-    "location": {
-      "title": "Konumunuzu Ayarlayın",
-      "subtitle": "Doğru namaz vakitleri için",
-      "detectLocation": "Konumumu Bul",
-      "enterManually": "Manuel Giriş",
-      "searching": "Konumunuz aranıyor...",
-      "locationFound": "Konum bulundu",
-      "permissionDenied": "Konum izni reddedildi. Lütfen şehrinizi manuel olarak girin."
-    },
-    "notifications": {
-      "title": "Bağlantıda Kalın",
-      "subtitle": "Namaz vakitleri için bildirimleri etkinleştirin",
-      "enable": "Bildirimleri Etkinleştir",
-      "skip": "Şimdilik Atla"
-    },
-    "complete": {
-      "title": "Hazırsınız!",
-      "subtitle": "Manevi yolculuğunuza başlayın",
-      "startButton": "Yolculuğa Başla"
-    }
+    "selectLanguage": "Dilinizi seçin",
+    "languageDescription": "Uygulama, Kur’an meali ve hadisler bu dilde olur.",
+    "selectGender": "Erkek mi, kadın mı?",
+    "genderDescription": "Bu bilgi telefonunuzda kalır.",
+    "genderInfo": "Yalnızca hangi seçenekleri göreceğinizi belirler; örneğin namaz takibini duraklatma.",
+    "selectLocation": "Nerede namaz kılıyorsunuz?",
+    "locationDescription": "Namaz vakitleri bu yer için telefonunuzda hesaplanır.",
+    "autoDetect": "Şehrimi bul",
+    "useGPS": "Telefonun konumunu bir kez kullanır",
+    "searchCity": "Şehir ara",
+    "locationFailed": "Konum alınamadı. Şehrinizi listeden seçin.",
+    "tagline": "Namaz ve Kur’an, her gün biraz",
+    "feature1": "Her gün birkaç ayet okuyun",
+    "feature2": "Beş vakit namazınızı koruyun",
+    "feature3": "Zikir, dualar ve sahih hadisler",
+    "getStarted": "Başla",
+    "disclaimer": "Hesap gerekmez. İlerlemeniz bu telefonda kalır."
   },
-  
   "tabs": {
-    "home": "Ana Sayfa",
     "quran": "Kur'an",
     "prayer": "Namaz",
-    "hadith": "Hadis",
-    "more": "Diğer"
+    "hadith": "Hadis"
   },
-
-  "appShell": {
-    "homeCards": {
-      "prayer": "Konumunuza göre namaz vakitleri, seri ve kıble yönü.",
-      "quran": "Sure listesi, okuma ilerlemesi, mealler ve kıraat akışı.",
-      "hadith": "Günün hadisi ve sahih koleksiyonlarda gezinme.",
-      "tasbeeh": "Zikir sayacı ve oturum takibi.",
-      "duas": "Durumlara göre gruplanmış günlük dualar.",
-      "calendar": "Hicri tarih ve önemli İslami günler.",
-      "names": "Esmaül Hüsna rehberi ve anlamları."
-    }
-  },
-  
-  "home": {
-    "greeting": {
-      "morning": "Günaydın",
-      "afternoon": "İyi Günler",
-      "evening": "İyi Akşamlar"
-    },
-    "nextPrayer": "Sonraki Namaz",
-    "inTime": "{{time}} sonra",
-    "todayProgress": "Bugünkü İlerleme",
-    "ayahsRead": "{{count}} Ayet Okundu",
-    "dailyGoal": "Günlük Hedef: {{count}} Ayet",
-    "continueReading": "Okumaya Devam Et",
-    "dailyHadith": "Günün Hadisi",
-    "prayerTimes": "Namaz Vakitleri",
-    "quickActions": {
-      "title": "Hızlı Eylemler",
-      "quran": "Kur'an Oku",
-      "qibla": "Kıble Bul",
-      "tasbeeh": "Tesbih",
-      "duas": "Günlük Dualar"
-    },
-    "streak": {
-      "title": "Seriniz",
-      "days": "{{count}} gün",
-      "keepGoing": "Devam edin!"
-    },
-    "hasanat": {
-      "title": "Toplam Hasanat",
-      "earned": "{{count}} sevap kazanıldı"
-    }
-  },
-  
   "quran": {
     "title": "Kur'an-ı Kerim",
-    "surahList": "Sure Listesi",
-    "juzList": "Cüz Listesi",
     "bookmarks": "Yer İmleri",
-    "lastRead": "Son Okunan",
-    "continueFrom": "{{surah}} - {{ayah}}. Ayetten Devam Et",
-    "searchPlaceholder": "Sure veya Ayet Ara...",
-    "surah": "Sure",
     "ayah": "Ayet",
-    "ayahs": "Ayet",
     "juz": "Cüz",
     "page": "Sayfa",
     "meccan": "Mekki",
     "medinan": "Medeni",
     "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-    "translation": "Meal",
-    "transliteration": "Okunuş",
-    "audio": "Ses",
-    "play": "Oynat",
-    "pause": "Duraklat",
-    "playAll": "Tümünü Oynat",
-    "repeat": "Tekrarla",
-    "previousAyah": "Önceki",
-    "nextAyah": "Sonraki",
+    "pause": "Hedefi duraklat",
     "playAyah": "Ayeti Oynat",
     "pauseAyah": "Ayeti Duraklat",
-    "locationInQuran": "Kur'an'daki Konumu",
-    "ayahActions": "Ayet İşlemleri",
-    "translationUnavailable": "Bu ayet için çeviri mevcut değil.",
-    "hizbQuarter": "Hizb Çeyreği",
-    "settings": {
-      "title": "Okuyucu Ayarları",
-      "fontSize": "Yazı Boyutu",
-      "showTranslation": "Meali Göster",
-      "showTransliteration": "Okunuşu Göster",
-      "reciter": "Okuyucu",
-      "translation": "Meal"
-    },
     "bookmark": {
       "add": "Yer İmi Ekle",
       "remove": "Yer İmini Kaldır",
-      "addNote": "Not Ekle",
-      "noBookmarks": "Henüz yer imi yok",
       "noBookmarksDesc": "Herhangi bir ayete yer imi simgesine dokunarak buraya kaydedin"
     },
-    "progress": {
-      "title": "İlerlemeniz",
-      "completed": "%{{percentage}} Tamamlandı",
-      "totalAyahs": "{{total}} ayetten {{read}} okundu",
-      "completedSurahs": "{{count}} Sure Tamamlandı"
-    }
+    "searchSurah": "Ada veya numaraya göre ara",
+    "surahs": "Sureler",
+    "ayahCount": "Ayet: {{count}}",
+    "totalRead": "Okunan ayet: {{count}} / {{total}}",
+    "surahsDone": "Biten sure: {{count}} / 114",
+    "dailyGoal": "Günlük hedef",
+    "dailyGoalHelp": "Az ama düzenli olması yeter.",
+    "reminder": "Şundan sonra hatırlat",
+    "reminderNone": "Hatırlatma yok",
+    "pauseHelp": "Yolculuk veya hastalık için. Seriniz sizi bekler.",
+    "paused": "Hedef duraklatıldı",
+    "resume": "Hedefe devam et",
+    "readerSettings": "Okuma ayarları",
+    "arabicFontSize": "Arapça yazı boyutu",
+    "showTranslation": "Meal",
+    "showTransliteration": "Okunuş",
+    "reciter": "Kâri",
+    "notes": "Notlar",
+    "playing": "Şimdi okunuyor",
+    "audioFailed": "Tilavet yüklenemedi. İnternet gerekir.",
+    "surahFinished": "Bu surenin sonuna geldiniz.",
+    "source": "Metin ve meal"
   },
-  
   "prayer": {
-    "title": "Namaz Vakitleri",
     "fajr": "Sabah",
     "sunrise": "Güneş",
     "dhuhr": "Öğle",
     "asr": "İkindi",
     "maghrib": "Akşam",
     "isha": "Yatsı",
-    "completedCount": "{{count}} / {{total}} namaz tamamlandı",
-    "noProgressForDay": "Bu gün için kaydedilmiş namaz ilerlemesi yok.",
-    "fullDay": "Tam gün",
-    "partialDay": "Kısmi gün",
-    "now": "Şimdi",
-    "upcoming": "Yaklaşan",
-    "passed": "Geçti",
-    "timeUntil": "{{prayer}} namazına {{time}}",
-    "tracker": {
-      "title": "Namaz Takibi",
-      "markComplete": "Kılındı",
-      "markIncomplete": "Kılınmadı",
-      "completed": "Tamamlandı",
-      "pending": "Bekliyor",
-      "todaysPrayers": "Bugünkü Namazlar",
-      "streak": "Namaz Serisi",
-      "streakDays": "{{count}} gün"
-    },
     "qibla": {
       "title": "Kıble Yönü",
       "facing": "Kıbleye bakıyorsunuz",
       "notFacing": "Kıbleye dönün",
       "degrees": "Kuzeyden {{degrees}}°",
-      "distance": "Mekke'ye {{distance}} km",
-      "calibrate": "Pusulayı Kalibre Et"
+      "distance": "Mekke'ye {{distance}} km"
     },
     "calendar": {
-      "title": "Namaz Takvimi",
-      "monthly": "Aylık Görünüm",
-      "hijriDate": "Hicri Tarih"
-    },
-    "settings": {
-      "title": "Namaz Ayarları",
-      "calculationMethod": "Hesaplama Yöntemi",
-      "notifications": "Namaz Bildirimleri",
-      "notificationTime": "{{minutes}} dakika önce bildir",
-      "adhanSound": "Ezan Sesi"
+      "title": "Namaz Takvimi"
     },
     "notifications": {
       "title": "Namaz Hatırlatması",
       "bodyBefore": "{{prayer}} {{minutes}} dakika içinde.",
       "bodyNow": "{{prayer}} vakti girdi.",
-      "testBody": "Bu, ImaanRising'den test amaçlı bir namaz hatırlatmasıdır."
-    }
+      "testBody": "Bu, Imaan Rising'den test amaçlı bir namaz hatırlatmasıdır.",
+      "prayedAction": "Kıldım",
+      "quranTitle": "Bugünkü ayetleriniz",
+      "quranBody": "Kur’an’la sakin bir an.",
+      "channel": "Namaz hatırlatmaları",
+      "channelSilent": "Sessiz namaz hatırlatmaları",
+      "denied": "Bu uygulamanın bildirimleri telefon ayarlarında kapalı.",
+      "webOnly": "Hatırlatmalar telefon uygulamasında çalışır.",
+      "exactTitle": "Dakikası dakikasına hatırlatma",
+      "exactBody": "Android hatırlatmaları birkaç dakika geciktirebilir. Zamanında gelmeleri için tam alarmlara izin verin."
+    },
+    "viewMonthly": "Ay ve geçmiş günler",
+    "prayed": "Kılındı",
+    "qada": "Kaza edildi",
+    "longest": "En uzun: {{count}}",
+    "habit": "Namaz alışkanlığınız",
+    "focusTitle": "Seri hangi namazları takip etsin?",
+    "focusHelp": "Beş vaktin hepsi farzdır. Alışkanlığı birer birer kurabilirsiniz.",
+    "pause": "Namazı duraklat",
+    "pauseHelp": "Yalnızca namazın kılınmadığı hayız ve nifas günleri için. Seriniz bekler, hatırlatmalar susar ve bu bilgi telefonunuzda kalır.",
+    "paused": "Namaz duraklatıldı",
+    "resume": "Namaza devam et",
+    "notYet": "Vakti henüz girmedi.",
+    "localAdjust": "Caminize göre ayarlayın",
+    "localAdjustHelp": "Caminizin vakitleri farklıysa dakika ekleyin veya çıkarın."
   },
-
   "qibla": {
-    "direction": "Yön",
-    "distanceToKaaba": "Kabe'ye Uzaklık",
-    "kaaba": "Kıble bulundu",
-    "locationPermissionDenied": "Kıbleyi hesaplamak için konum izni gereklidir.",
     "magnetometerUnavailable": "Pusula bu cihazda kullanılamıyor.",
-    "initError": "Kıble yönü başlatılamadı.",
-    "calibrationTip": "Pusula hassasiyetini artırmak için telefonunuzu sekiz çizerek hareket ettirin."
+    "calibrationTip": "Pusula hassasiyetini artırmak için telefonunuzu sekiz çizerek hareket ettirin.",
+    "north": "K"
   },
-  
   "hadith": {
-    "title": "Hadis",
     "collections": "Koleksiyonlar",
     "bukhari": "Sahih-i Buhari",
     "muslim": "Sahih-i Müslim",
-    "bukhariDesc": "En sahih hadis koleksiyonu",
-    "muslimDesc": "İkinci en sahih koleksiyon",
-    "books": "Kitaplar",
-    "hadithNumber": "Hadis #{{number}}",
     "narrator": "Ravi",
-    "grade": "Derece",
     "sahih": "Sahih",
-    "reference": "Kaynak",
     "explanation": "Açıklama",
     "benefits": "Faydalar",
     "encyclopedia": "Sahih Hadis Ansiklopedisi",
     "bookLabel": "Kitap {{number}}",
     "countLabel": "{{count}} hadis",
-    "share": "Hadisi Paylaş",
-    "favorite": "Favorilere Ekle",
-    "daily": "Günün Hadisi",
     "random": "Rastgele Hadis",
     "search": "Hadis Ara",
-    "noResults": "Hadis bulunamadı",
-    "loadMore": "Daha Fazla Yükle"
+    "loadingBooks": "Kitaplar yükleniyor…",
+    "loadingHadiths": "Hadisler yükleniyor…",
+    "failedToLoad": "Hadisler yüklenemedi.",
+    "explore": "Keşfet",
+    "dailyHadith": "Günün hadisi",
+    "randomHadith": "Başka bir hadis",
+    "history": "Geçmiş",
+    "noBooksAvailable": "Bu külliyat henüz dilinizde yok.",
+    "noHadithsFound": "Burada henüz hadis yok.",
+    "infoNote": "Yalnızca sahih derecesindeki hadisler gösterilir.",
+    "addToFavorites": "Favorilere ekle",
+    "removeFromFavorites": "Favorilerden çıkar",
+    "encyclopediaSource": "HadeethEnc.com"
   },
-  
   "tasbeeh": {
     "title": "Tesbih Sayacı",
-    "count": "{{count}}",
-    "target": "Hedef: {{target}}",
     "completed": "Tamamlandı!",
     "reset": "Sıfırla",
-    "presets": "Hazır Ayarlar",
-    "custom": "Özel Zikir",
-    "afterPrayer": "Namaz Sonrası",
-    "morning": "Sabah Zikirleri",
-    "evening": "Akşam Zikirleri",
     "history": "Geçmiş",
-    "totalToday": "Bugünkü Toplam: {{count}}"
+    "changeDhikr": "Zikri değiştir",
+    "complete": "Kaydet",
+    "streak": "Üst üste gün",
+    "tapToCount": "Saymak için dokunun",
+    "today": "Bugün",
+    "totalDhikr": "Toplam"
   },
-  
-  "names": {
-    "title": "Esmaül Hüsna",
-    "subtitle": "Allah'ın 99 İsmi",
-    "name": "İsim",
-    "meaning": "Anlam",
-    "learnMore": "Daha Fazla Öğren",
-    "playAudio": "Sesi Oynat"
-  },
-  
   "duas": {
     "title": "Günlük Dualar",
-    "categories": {
-      "morning": "Sabah Duaları",
-      "evening": "Akşam Duaları",
-      "sleep": "Uyumadan Önce",
-      "wakeUp": "Uyanınca",
-      "food": "Yemek ve İçecek",
-      "travel": "Yolculuk",
-      "mosque": "Cami",
-      "general": "Genel"
-    },
-    "arabic": "Arapça",
-    "transliteration": "Okunuş",
-    "translation": "Türkçe",
-    "occasion": "Durum",
-    "source": "Kaynak"
+    "source": "Kaynak",
+    "subtitle": "Kur’an ve Sünnet’ten",
+    "search": "Dua ara",
+    "noResults": "Aramanızla eşleşen dua yok."
   },
-  
   "calendar": {
     "title": "İslami Takvim",
-    "hijri": "Hicri Takvim",
-    "gregorian": "Miladi",
-    "today": "Bugün",
-    "daysUntil": "{{count}} gün",
     "inDays": "{{days}} gün sonra",
-    "holiday": "Bayram",
-    "observance": "İbadet Günü",
-    "historical": "Tarihi",
-    "event": "Etkinlik",
     "importantDates": "Önemli Günler",
     "hijriMonths": "Hicri Aylar",
     "blessedDays": "Mübarek Günler",
@@ -348,61 +211,67 @@
       "10": "Şevval",
       "11": "Zilkade",
       "12": "Zilhicce"
-    }
+    },
+    "hijriAdjust": "Hicri tarih ayarı",
+    "hijriAdjustHelp": "Tarihler Ümmü’l-Kurâ takvimine göredir. Bulunduğunuz yerde farklıysa bir gün kaydırın."
   },
-  
   "settings": {
     "title": "Ayarlar",
-    "subtitle": "Dil, görünüm ve uygulama tercihleri",
-    "profile": "Profil",
-    "profileLanguage": "Dil: {{value}}",
-    "profileTheme": "Tema: {{value}}",
-    "profileLocation": "Konum: {{value}}",
-    "notSet": "Ayarlanmadı",
     "language": "Dil",
-    "theme": "Tema",
     "appearance": "Görünüm",
-    "themeOptions": {
-      "light": "Açık",
-      "dark": "Koyu",
-      "system": "Sistem"
-    },
     "notifications": "Bildirimler",
     "prayerNotifications": "Namaz Bildirimleri",
-    "dailyReminder": "Günlük Hatırlatıcı",
     "location": "Konum",
     "locationHelp": "Daha doğru namaz vakitleri için en yakın şehri seçin.",
-    "updateLocation": "Konumu Güncelle",
-    "useCurrentLocation": "Mevcut Konumu Kullan",
-    "searchCity": "Şehir ara",
     "calculationMethod": "Hesaplama Yöntemi",
     "calculationMethodHelp": "Yerel cami vakitleri varsayılan hesaptan farklıysa bunu değiştirin.",
-    "moreSection": "Daha Fazla",
-    "about": "Hakkında",
-    "version": "Sürüm",
-    "privacy": "Gizlilik Politikası",
-    "terms": "Kullanım Şartları",
-    "contact": "Bize Ulaşın",
-    "rateApp": "Uygulamayı Değerlendir",
-    "share": "Arkadaşlarla Paylaş",
     "resetData": "Tüm Verileri Sıfırla",
-    "resetButton": "Ayarları Sıfırla",
-    "resetWarning": "Bu, tüm ilerlemenizi ve ayarlarınızı silecektir"
+    "resetTitle": "Her şey silinsin mi?",
+    "resetBody": "Bu telefondaki namaz kayıtlarınız, okuma ilerlemeniz, yer imleriniz, favorileriniz ve ayarlarınız silinecek. Bu işlem geri alınamaz.",
+    "resetConfirm": "Sil",
+    "reminderSound": "Hatırlatma sesi",
+    "testSent": "Deneme hatırlatması gönderildi.",
+    "testNotification": "Test Hatırlatması Gönder",
+    "themeSystem": "Sistem",
+    "themeLight": "Açık",
+    "themeDark": "Koyu"
   },
-
   "contentNotice": {
     "title": "İçerik Notu",
     "body": "Anlamlar ve açıklamalar, anlayışımız ve mevcut kaynaklar doğrultusunda tefekkür ve öğrenmeye destek olmak için paylaşılmaktadır.",
     "verify": "Herhangi bir şüpheniz olursa lütfen güvenilir alimler veya birincil İslami kaynaklarla doğrulayın.",
     "primary": "Arapça metin ve belirtilen kaynaklar asıl referans olmaya devam eder."
   },
-  
   "errors": {
-    "network": "Ağ hatası. Lütfen bağlantınızı kontrol edin.",
-    "server": "Sunucu hatası. Lütfen daha sonra tekrar deneyin.",
-    "location": "Konumunuz alınamadı.",
-    "permission": "İzin reddedildi.",
-    "notFound": "Bulunamadı.",
     "generic": "Bir şeyler yanlış gitti. Lütfen tekrar deneyin."
+  },
+  "time": {
+    "hoursMinutes": "{{h}} sa {{m}} dk",
+    "minutes": "{{m}} dk"
+  },
+  "today": {
+    "title": "Bugün",
+    "nextPrayer": "Sıradaki namaz",
+    "sunriseNext": "Güneşin doğuşu",
+    "in": "{{time}} sonra",
+    "chooseCity": "Şehrinizi seçin",
+    "chooseCityHelp": "Şehrinizi seçtiğinizde namaz vakitleri görünür.",
+    "tapWhenPrayed": "Namazı kılınca ışığa dokunun.",
+    "allPrayed": "Bugün beş vakit tamam. Allah kabul etsin.",
+    "yesterdayOpen": "Dün: {{count}} / 5. Kaza ettiğiniz namazı eklemek için dokunun.",
+    "quranToday": "Bugün Kur’an",
+    "ayahsOfGoal": "Ayet: {{count}} / {{goal}}",
+    "goalDone": "Bugünlük tamam. Elhamdülillah.",
+    "start": "Okumaya başla",
+    "continueAt": "Devam et: {{surah}}, {{ayah}}",
+    "streak": "Üst üste gün: {{count}}",
+    "dua": "Günün duası",
+    "more": "Daha fazla"
+  },
+  "asmaUlHusna": {
+    "title": "Allah’ın İsimleri",
+    "subtitle": "Esmâ-i Hüsnâ",
+    "search": "İsim veya anlam ara",
+    "noResults": "Aramanızla eşleşen isim yok."
   }
 }

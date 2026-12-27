@@ -1,550 +1,127 @@
-/**
- * =============================================================================
- * IMAAN RISING - Tasbeeh Counter Screen
- * =============================================================================
- * 
- * Interactive dhikr/tasbeeh counter with:
- * - Multiple preset dhikr phrases
- * - Haptic feedback on tap
- * - Progress tracking
- * - Session history
- * - Statistics
- * 
- * =============================================================================
- */
-
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import {
-  View,
-  StyleSheet,
-  TouchableOpacity,
-  ScrollView,
-  Animated,
-  Vibration,
-  Dimensions,
-  Platform,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import React, { useState } from 'react';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../../contexts/theme.context';
-import { useTasbeehStore } from '../../stores/tasbeeh.store';
-import { useUserStore } from '../../stores/user.store';
-import {
-  Typography,
-  Card,
-  Icon,
-  Badge,
-  Button,
-  CircularProgress,
-  ContentNotice,
-} from '../../components/ui';
-import { getTasbeehPresets } from '../../constants';
+import { Button, Typography } from '@/src/components/ui';
+import { Bar, Chip, Chips, IconButton, Panel, Screen, StateView } from '@/src/components/kit';
+import { useTheme } from '@/src/contexts/theme.context';
+import { getTasbeehPresets } from '@/src/data/tasbeeh';
+import { zonedNow } from '@/src/lib/core';
+import { dateText } from '@/src/lib/dates';
+import type { ScreenProps } from '@/src/navigation';
+import { lastSevenDays, tasbeehStreak, useTasbeehStore } from '@/src/stores/tasbeeh.store';
+import { useLanguage } from '@/src/stores/user.store';
 
-const { width } = Dimensions.get('window');
-const COUNTER_SIZE = Math.min(width - 80, 280);
-
-// -----------------------------------------------------------------------------
-// Types
-// -----------------------------------------------------------------------------
-
-interface TasbeehScreenProps {
-  navigation: any;
-}
-
-// -----------------------------------------------------------------------------
-// Component
-// -----------------------------------------------------------------------------
-
-export function TasbeehScreen({ navigation }: TasbeehScreenProps) {
+export function TasbeehScreen({ navigation }: ScreenProps<'Tasbeeh'>) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const { settings } = useUserStore();
-  const presets = React.useMemo(() => getTasbeehPresets(settings.language), [settings.language]);
-  
-  const {
-    currentDhikrId,
-    currentCount,
-    targetCount,
-    stats,
-    startSession,
-    incrementCount,
-    resetCount,
-    completeSession,
-    setTargetCount,
-    getTodayCount,
-  } = useTasbeehStore();
+  const presets = getTasbeehPresets(useLanguage());
+  const store = useTasbeehStore();
+  const [choosing, setChoosing] = useState(false);
+  const dhikr = presets.find((preset) => preset.id === store.dhikrId) ?? presets[0];
+  const today = zonedNow(new Date()).dateKey;
+  const streak = tasbeehStreak(store.days, today);
 
-  const [selectedPreset, setSelectedPreset] = useState(presets[0]);
-  const [showPresets, setShowPresets] = useState(false);
-  
-  // Animation
-  const scaleAnim = useRef(new Animated.Value(1)).current;
-  const pulseAnim = useRef(new Animated.Value(1)).current;
-
-  useEffect(() => {
-    const updatedPreset = presets.find((preset) => preset.id === selectedPreset.id) ?? presets[0];
-    setSelectedPreset(updatedPreset);
-  }, [presets, selectedPreset.id]);
-
-  useEffect(() => {
-    // Start pulse animation when close to target
-    if (currentCount > 0 && currentCount >= targetCount - 3) {
-      Animated.loop(
-        Animated.sequence([
-          Animated.timing(pulseAnim, {
-            toValue: 1.05,
-            duration: 500,
-            useNativeDriver: true,
-          }),
-          Animated.timing(pulseAnim, {
-            toValue: 1,
-            duration: 500,
-            useNativeDriver: true,
-          }),
-        ])
-      ).start();
-    } else {
-      pulseAnim.setValue(1);
-    }
-  }, [currentCount, targetCount]);
-
-  const handleCounterPress = useCallback(() => {
-    // Start session if not active
-    if (!currentDhikrId) {
-      startSession(selectedPreset.id, selectedPreset.targetCount);
-    }
-    
-    incrementCount();
-    
-    // Haptic feedback
-    if (Platform.OS === 'ios') {
-      // Use light haptic for iOS
-      Vibration.vibrate(10);
-    } else {
-      Vibration.vibrate(15);
-    }
-    
-    // Scale animation
-    Animated.sequence([
-      Animated.timing(scaleAnim, {
-        toValue: 0.95,
-        duration: 50,
-        useNativeDriver: true,
-      }),
-      Animated.spring(scaleAnim, {
-        toValue: 1,
-        friction: 3,
-        tension: 100,
-        useNativeDriver: true,
-      }),
-    ]).start();
-    
-    // Special feedback at milestones
-    if ((currentCount + 1) % 33 === 0 || currentCount + 1 === targetCount) {
-      Vibration.vibrate([0, 50, 50, 50]);
-    }
-  }, [currentDhikrId, currentCount, targetCount, selectedPreset]);
-
-  const handleReset = () => {
-    resetCount();
+  const tap = () => {
+    store.tap();
+    if (Platform.OS === 'web') return;
+    if (store.count + 1 === dhikr.targetCount) void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    else void Haptics.selectionAsync();
   };
-
-  const handleComplete = () => {
-    completeSession();
-  };
-
-  const handlePresetSelect = (preset: typeof presets[number]) => {
-    if (currentCount > 0) {
-      completeSession();
-    }
-    setSelectedPreset(preset);
-    setTargetCount(preset.targetCount);
-    setShowPresets(false);
-  };
-
-  const progress = targetCount > 0 ? (currentCount / targetCount) * 100 : 0;
-  const todayCount = getTodayCount();
 
   return (
-    <SafeAreaView edges={[]} style={[styles.container, { backgroundColor: colors.background }]}>
-      {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity
-          onPress={() => navigation.goBack()}
-          style={styles.backButton}
-        >
-          <Icon name="arrow-left" size="md" color={colors.text} />
-        </TouchableOpacity>
-        
-        <Typography variant="h3">{t('tasbeeh.title')}</Typography>
-        
-        <TouchableOpacity
-          onPress={() => navigation.navigate('TasbeehHistory')}
-          style={styles.historyButton}
-        >
-          <Icon name="clock" size="md" color={colors.text} />
-        </TouchableOpacity>
+    <Screen
+      title={t('tasbeeh.title')}
+      onBack={navigation.goBack}
+      right={<IconButton icon="clock" label={t('tasbeeh.history')} onPress={() => navigation.navigate('TasbeehHistory')} />}
+    >
+      <View style={styles.dhikr}>
+        <Typography variant="arabicLarge" center color="accent">{dhikr.arabic}</Typography>
+        <Typography variant="label" center>{dhikr.transliteration}</Typography>
+        <Typography color="secondary" center>{dhikr.translation}</Typography>
       </View>
-
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${t('tasbeeh.tapToCount')}, ${store.count} / ${dhikr.targetCount}`}
+        onPress={tap}
+        style={({ pressed }) => [styles.counter, { backgroundColor: colors.card, borderColor: store.count >= dhikr.targetCount ? colors.gold : colors.primary, opacity: pressed ? 0.8 : 1 }]}
       >
-        {/* Stats Row */}
-        <View style={styles.statsRow}>
-          <Card variant="muted" padding="sm" style={styles.statCard}>
-            <Typography variant="h4" color="primary">
-              {stats.totalCounts.toLocaleString()}
-            </Typography>
-            <Typography variant="caption" color="muted">
-              {t('tasbeeh.totalDhikr', { count: stats.totalCounts.toLocaleString() })}
-            </Typography>
-          </Card>
-          
-          <Card variant="muted" padding="sm" style={styles.statCard}>
-            <Typography variant="h4" color="gold">
-              {todayCount.toLocaleString()}
-            </Typography>
-            <Typography variant="caption" color="muted">
-              {t('tasbeeh.today')}
-            </Typography>
-          </Card>
-          
-          <Card variant="muted" padding="sm" style={styles.statCard}>
-            <Typography variant="h4" color="success">
-              {stats.currentStreak}
-            </Typography>
-            <Typography variant="caption" color="muted">
-              {t('tasbeeh.streak')}
-            </Typography>
-          </Card>
+        <Typography style={styles.count}>{store.count}</Typography>
+        <Typography color="muted">/ {dhikr.targetCount}</Typography>
+      </Pressable>
+      <Typography variant="bodySmall" color="muted" center>{store.count >= dhikr.targetCount ? t('tasbeeh.completed') : t('tasbeeh.tapToCount')}</Typography>
+      <Bar value={store.count / dhikr.targetCount} color={colors.gold} />
+      <View style={styles.actions}>
+        <Button variant="ghost" disabled={!store.count} onPress={store.clear} style={styles.flex}>{t('tasbeeh.reset')}</Button>
+        <Button disabled={!store.count} onPress={store.finish} style={styles.flex}>{t('tasbeeh.complete')}</Button>
+      </View>
+      <Button variant="outline" onPress={() => setChoosing(!choosing)}>{t('tasbeeh.changeDhikr')}</Button>
+      {choosing ? (
+        <Chips>
+          {presets.map((preset) => (
+            <Chip key={preset.id} label={`${preset.transliteration} · ${preset.targetCount}`} selected={preset.id === dhikr.id} onPress={() => { store.choose(preset.id); setChoosing(false); }} />
+          ))}
+        </Chips>
+      ) : null}
+      <Panel>
+        <View style={styles.actions}>
+          <Figure label={t('tasbeeh.today')} value={(store.days[today] ?? 0) + store.count} />
+          <Figure label={t('tasbeeh.streak')} value={streak} />
+          <Figure label={t('tasbeeh.totalDhikr')} value={store.total + store.count} />
         </View>
-
-        {/* Selected Dhikr */}
-        <TouchableOpacity
-          onPress={() => setShowPresets(!showPresets)}
-          activeOpacity={0.8}
-        >
-          <Card variant="elevated" padding="lg" style={styles.dhikrCard}>
-            <Typography variant="arabicLarge" style={styles.arabicText}>
-              {selectedPreset.arabic}
-            </Typography>
-            <Typography variant="h4" style={styles.transliteration}>
-              {selectedPreset.transliteration}
-            </Typography>
-            <Typography variant="bodySmall" color="muted" center>
-              {selectedPreset.translation}
-            </Typography>
-            
-            <View style={styles.changeButton}>
-              <Typography variant="caption" color="primary">
-                {t('tasbeeh.changeDhikr')}
-              </Typography>
-              <Icon name="chevron-down" size="xs" color={colors.primary} />
-            </View>
-          </Card>
-        </TouchableOpacity>
-
-        {/* Dhikr Presets (expandable) */}
-        {showPresets && (
-          <View style={styles.presetsContainer}>
-            {presets.map((preset) => (
-              <TouchableOpacity
-                key={preset.id}
-                onPress={() => handlePresetSelect(preset)}
-                activeOpacity={0.7}
-              >
-                <Card
-                  variant={selectedPreset.id === preset.id ? 'highlight' : 'default'}
-                  padding="md"
-                  style={styles.presetCard}
-                >
-                  <View style={styles.presetContent}>
-                    <View style={styles.presetInfo}>
-                      <Typography variant="arabicSmall">
-                        {preset.arabic}
-                      </Typography>
-                      <Typography variant="label">
-                        {preset.transliteration}
-                      </Typography>
-                    </View>
-                    <Badge variant="outline" size="sm">
-                      {preset.targetCount}x
-                    </Badge>
-                  </View>
-                </Card>
-              </TouchableOpacity>
-            ))}
-          </View>
-        )}
-
-        {/* Counter */}
-        <View style={styles.counterContainer}>
-          <Animated.View
-            style={[
-              styles.counterWrapper,
-              {
-                transform: [
-                  { scale: Animated.multiply(scaleAnim, pulseAnim) },
-                ],
-              },
-            ]}
-          >
-            <TouchableOpacity
-              onPress={handleCounterPress}
-              activeOpacity={0.9}
-              style={[
-                styles.counterButton,
-                {
-                  backgroundColor: colors.primary,
-                  width: COUNTER_SIZE,
-                  height: COUNTER_SIZE,
-                  borderRadius: COUNTER_SIZE / 2,
-                },
-              ]}
-            >
-              {/* Progress Ring */}
-              <CircularProgress
-                progress={progress}
-                size={COUNTER_SIZE - 20}
-                strokeWidth={6}
-                color={colors.gold}
-                backgroundColor="rgba(255,255,255,0.2)"
-                showLabel={false}
-              >
-                <View style={styles.counterContent}>
-                  <Typography variant="h1" style={styles.countText}>
-                    {currentCount}
-                  </Typography>
-                  <Typography variant="bodySmall" style={styles.targetText}>
-                    / {targetCount}
-                  </Typography>
-                </View>
-              </CircularProgress>
-            </TouchableOpacity>
-          </Animated.View>
-          
-          <Typography variant="caption" color="muted" style={styles.tapHint}>
-            {t('tasbeeh.tapToCount')}
-          </Typography>
-        </View>
-
-        {/* Target Selector */}
-        <View style={styles.targetSelector}>
-          <Typography variant="label" color="muted">
-            {t('tasbeeh.target', { target: targetCount.toLocaleString() })}
-          </Typography>
-          <View style={styles.targetButtons}>
-            {[33, 99, 100, 1000].map((count) => (
-              <TouchableOpacity
-                key={count}
-                onPress={() => setTargetCount(count)}
-                style={[
-                  styles.targetButton,
-                  {
-                    backgroundColor: targetCount === count ? colors.primary : colors.backgroundSecondary,
-                  },
-                ]}
-              >
-                <Typography
-                  variant="label"
-                  style={{ color: targetCount === count ? '#FFFFFF' : colors.text }}
-                >
-                  {count}
-                </Typography>
-              </TouchableOpacity>
-            ))}
-          </View>
-        </View>
-
-        {/* Action Buttons */}
-        <View style={styles.actionButtons}>
-          <Button
-            variant="outline"
-            icon="refresh"
-            onPress={handleReset}
-            style={styles.actionButton}
-            disabled={currentCount === 0}
-          >
-            {t('tasbeeh.reset')}
-          </Button>
-          
-          <Button
-            variant="primary"
-            icon="check"
-            onPress={handleComplete}
-            style={styles.actionButton}
-            disabled={currentCount === 0}
-          >
-            {t('tasbeeh.complete')}
-          </Button>
-        </View>
-
-        {/* Reward Info */}
-        {selectedPreset.reward && (
-          <Card variant="muted" padding="md" style={styles.rewardCard}>
-            <View style={styles.rewardContent}>
-              <Icon name="star" size="md" color={colors.gold} />
-              <Typography variant="bodySmall" color="secondary" style={styles.rewardText}>
-                {selectedPreset.reward}
-              </Typography>
-            </View>
-          </Card>
-        )}
-
-        <ContentNotice compact style={styles.noticeCard} />
-
-        <View style={styles.bottomPadding} />
-      </ScrollView>
-    </SafeAreaView>
+      </Panel>
+    </Screen>
   );
 }
 
-// -----------------------------------------------------------------------------
-// Styles
-// -----------------------------------------------------------------------------
+const Figure = ({ label, value }: { label: string; value: number }) => (
+  <View style={styles.flex}>
+    <Typography variant="h3" center>{value}</Typography>
+    <Typography variant="caption" color="muted" center>{label}</Typography>
+  </View>
+);
+
+export function TasbeehHistoryScreen({ navigation }: ScreenProps<'TasbeehHistory'>) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const language = useLanguage();
+  const { sessions, days } = useTasbeehStore();
+  const presets = getTasbeehPresets(language);
+  const week = lastSevenDays(days, zonedNow(new Date()).dateKey);
+  const most = Math.max(1, ...week.map((day) => day.count));
+  return (
+    <Screen title={t('support.tasbeehHistoryTitle')} onBack={navigation.goBack}>
+      <Panel style={styles.week}>
+        {week.map(({ dateKey, count }) => (
+          <View key={dateKey} style={styles.weekday} accessibilityLabel={`${dateText(dateKey, language, { weekday: 'long' })}: ${count}`}>
+            <Typography variant="caption" center>{count || ''}</Typography>
+            <View style={[styles.column, { height: 4 + (count / most) * 90, backgroundColor: count ? colors.gold : colors.border }]} />
+            <Typography variant="caption" color="muted" center>{dateText(dateKey, language, { weekday: 'short' })}</Typography>
+          </View>
+        ))}
+      </Panel>
+      {sessions.length === 0 ? <StateView message={t('support.noTasbeehSessions')} /> : null}
+      {sessions.map((session) => (
+        <View key={session.id} style={styles.session}>
+          <View style={styles.flex}>
+            <Typography variant="label">{presets.find((preset) => preset.id === session.dhikrId)?.transliteration ?? session.dhikrId}</Typography>
+            <Typography variant="caption" color="muted">{dateText(zonedNow(new Date(session.at)).dateKey, language, { day: 'numeric', month: 'long' })}</Typography>
+          </View>
+          <Typography variant="h4">{session.count}</Typography>
+        </View>
+      ))}
+    </Screen>
+  );
+}
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  historyButton: {
-    width: 40,
-    height: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingHorizontal: 20,
-  },
-  statsRow: {
-    flexDirection: 'row',
-    gap: 12,
-    marginBottom: 20,
-  },
-  statCard: {
-    flex: 1,
-    alignItems: 'center',
-    borderRadius: 12,
-  },
-  dhikrCard: {
-    alignItems: 'center',
-    borderRadius: 20,
-    marginBottom: 16,
-  },
-  arabicText: {
-    marginBottom: 8,
-  },
-  transliteration: {
-    marginBottom: 4,
-  },
-  changeButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 12,
-    gap: 4,
-  },
-  presetsContainer: {
-    gap: 8,
-    marginBottom: 16,
-  },
-  presetCard: {
-    borderRadius: 12,
-  },
-  presetContent: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  presetInfo: {
-    gap: 4,
-  },
-  counterContainer: {
-    alignItems: 'center',
-    marginVertical: 20,
-  },
-  counterWrapper: {
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.3,
-    shadowRadius: 16,
-    elevation: 10,
-  },
-  counterButton: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  counterContent: {
-    alignItems: 'center',
-  },
-  countText: {
-    color: '#FFFFFF',
-    fontSize: 64,
-    lineHeight: 72,
-    fontWeight: '700',
-  },
-  targetText: {
-    color: 'rgba(255,255,255,0.7)',
-    marginTop: -8,
-  },
-  tapHint: {
-    marginTop: 16,
-  },
-  targetSelector: {
-    alignItems: 'center',
-    marginTop: 8,
-  },
-  targetButtons: {
-    flexDirection: 'row',
-    gap: 12,
-    marginTop: 12,
-  },
-  targetButton: {
-    paddingHorizontal: 20,
-    paddingVertical: 10,
-    borderRadius: 20,
-  },
-  actionButtons: {
-    flexDirection: 'row',
-    gap: 12,
-    marginTop: 24,
-  },
-  actionButton: {
-    flex: 1,
-  },
-  rewardCard: {
-    marginTop: 20,
-    borderRadius: 12,
-  },
-  noticeCard: {
-    marginTop: 16,
-  },
-  rewardContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  rewardText: {
-    flex: 1,
-  },
-  bottomPadding: {
-    height: 100,
-  },
+  flex: { flex: 1 },
+  dhikr: { gap: 4 },
+  counter: { width: 240, height: 240, borderRadius: 120, borderWidth: 4, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' },
+  count: { fontSize: 68, lineHeight: 78, fontWeight: '700' },
+  actions: { flexDirection: 'row', gap: 12 },
+  week: { flexDirection: 'row', alignItems: 'flex-end' },
+  weekday: { flex: 1, alignItems: 'center', gap: 4 },
+  column: { width: 18, borderRadius: 6 },
+  session: { flexDirection: 'row', alignItems: 'center' },
 });

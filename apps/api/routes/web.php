@@ -9,7 +9,7 @@ Route::get('/', function () {
         'docs' => [
             '/api/health',
             '/api/config',
-            '/api/prayer-times?latitude=41.9981&longitude=21.4254&method=3',
+            '/api/hadith/daily?locale=en',
         ],
     ]);
 });

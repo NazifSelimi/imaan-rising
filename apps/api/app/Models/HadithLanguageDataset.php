@@ -41,4 +41,10 @@ class HadithLanguageDataset extends Model
     {
         return $this->hasMany(HadithLanguageEntry::class, 'dataset_id');
     }
+
+    /** The only entries the app may show. */
+    public function sahihEntries(): HasMany
+    {
+        return $this->entries()->sahih();
+    }
 }

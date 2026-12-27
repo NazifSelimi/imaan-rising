@@ -8,99 +8,18 @@
  * =============================================================================
  */
 
-import React, { useState } from 'react';
+import React from 'react';
 import {
   View,
   TextInput,
   TouchableOpacity,
   StyleSheet,
-  ViewStyle,
+  StyleProp, ViewStyle,
   TextInputProps,
 } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../contexts/theme.context';
 import { Icon } from './Icon';
-import { Typography } from './Typography';
-
-// -----------------------------------------------------------------------------
-// Standard Input
-// -----------------------------------------------------------------------------
-
-interface InputProps extends TextInputProps {
-  label?: string;
-  error?: string;
-  leftIcon?: React.ReactNode;
-  rightIcon?: React.ReactNode;
-  containerStyle?: ViewStyle;
-}
-
-export function Input({
-  label,
-  error,
-  leftIcon,
-  rightIcon,
-  containerStyle,
-  style,
-  ...props
-}: InputProps) {
-  const { colors, isDark } = useTheme();
-  const [isFocused, setIsFocused] = useState(false);
-
-  return (
-    <View style={containerStyle}>
-      {label && (
-        <Typography variant="label" color="secondary" style={styles.label}>
-          {label}
-        </Typography>
-      )}
-      
-      <View
-        style={[
-          styles.inputContainer,
-          {
-            backgroundColor: colors.backgroundSecondary,
-            borderColor: error
-              ? colors.error
-              : isFocused
-              ? colors.primary
-              : colors.border,
-          },
-        ]}
-      >
-        {leftIcon && <View style={styles.leftIcon}>{leftIcon}</View>}
-        
-        <TextInput
-          {...props}
-          style={[
-            styles.input,
-            {
-              color: colors.text,
-            },
-            leftIcon && styles.inputWithLeftIcon,
-            rightIcon && styles.inputWithRightIcon,
-            style,
-          ]}
-          placeholderTextColor={colors.textMuted}
-          onFocus={(e) => {
-            setIsFocused(true);
-            props.onFocus?.(e);
-          }}
-          onBlur={(e) => {
-            setIsFocused(false);
-            props.onBlur?.(e);
-          }}
-        />
-        
-        {rightIcon && <View style={styles.rightIcon}>{rightIcon}</View>}
-      </View>
-      
-      {error && (
-        <Typography variant="caption" color="error" style={styles.error}>
-          {error}
-        </Typography>
-      )}
-    </View>
-  );
-}
 
 // -----------------------------------------------------------------------------
 // Search Input
@@ -108,7 +27,7 @@ export function Input({
 
 interface SearchInputProps extends Omit<TextInputProps, 'style'> {
   onClear?: () => void;
-  containerStyle?: ViewStyle;
+  containerStyle?: StyleProp<ViewStyle>;
 }
 
 export function SearchInput({
@@ -118,7 +37,8 @@ export function SearchInput({
   ...props
 }: SearchInputProps) {
   const { colors } = useTheme();
-  const showClear = value && value.length > 0;
+  const { t } = useTranslation();
+  const showClear = Boolean(value);
 
   return (
     <View
@@ -131,6 +51,8 @@ export function SearchInput({
       <Icon name="search" size="sm" color={colors.textMuted} />
       
       <TextInput
+        autoCapitalize="none"
+        autoCorrect={false}
         {...props}
         value={value}
         style={[
@@ -141,7 +63,7 @@ export function SearchInput({
       />
       
       {showClear && onClear && (
-        <TouchableOpacity onPress={onClear} style={styles.clearButton}>
+        <TouchableOpacity onPress={onClear} accessibilityRole="button" accessibilityLabel={t('common.close')} style={styles.clearButton}>
           <Icon name="x" size="sm" color={colors.textMuted} />
         </TouchableOpacity>
       )}

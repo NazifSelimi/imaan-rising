@@ -1,227 +1,168 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import i18n from '@/src/i18n';
-import type { PrayerTimes, SupportedLanguage, UserSettings } from '@/src/types';
-import { PrayerService } from './prayer.service';
+import { zonedNow, type PrayerKey } from '@/src/lib/core';
+import { hasBegun, planReminders, type Reminder } from '@/src/lib/reminders';
+import { timesFor } from '@/src/lib/prayer-times';
+import { prayerMoment } from '@/src/lib/core';
+import { isPrayerPaused, usePrayerStore } from '@/src/stores/prayer.store';
+import { isQuranPaused, todayReading, useQuranStore } from '@/src/stores/quran.store';
+import { useUserStore } from '@/src/stores/user.store';
 
-const PRAYER_CHANNEL_ID = 'prayer-reminders';
-const PRAYER_NAMES: Array<keyof Pick<PrayerTimes, 'fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha'>> = [
-  'fajr',
-  'dhuhr',
-  'asr',
-  'maghrib',
-  'isha',
-];
+const supported = Platform.OS !== 'web';
+const CATEGORY = 'prayer';
+const PRAYED = 'prayed';
+// Android fixes a channel's sound when it is created, so sound and silence are two channels.
+const channelFor = (sound: boolean) => (sound ? 'reminders-sound' : 'reminders-silent');
 
-const isWeb = Platform.OS === 'web';
-
-if (!isWeb) {
+if (supported) {
   Notifications.setNotificationHandler({
-    handleNotification: async () => ({
-      shouldShowBanner: true,
-      shouldShowList: true,
-      shouldPlaySound: true,
-      shouldSetBadge: false,
-    }),
+    handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false }),
   });
 }
 
-const parseTime = (timeStr: string) => {
-  const cleaned = timeStr.split(' ')[0];
-  const [hours, minutes] = cleaned.split(':').map(Number);
-  return { hours, minutes };
+const allowed = async (): Promise<boolean> => {
+  const current = await Notifications.getPermissionsAsync();
+  const ok = (p: Notifications.NotificationPermissionsStatus) =>
+    p.granted || p.ios?.status === Notifications.IosAuthorizationStatus.PROVISIONAL;
+  if (ok(current)) return true;
+  return current.canAskAgain ? ok(await Notifications.requestPermissionsAsync()) : false;
 };
 
-const buildTriggerDate = (date: Date, time: string, minutesBefore: number) => {
-  const { hours, minutes } = parseTime(time);
-  const trigger = new Date(
-    date.getFullYear(),
-    date.getMonth(),
-    date.getDate(),
-    hours,
-    minutes,
-    0,
-    0
-  );
-  trigger.setMinutes(trigger.getMinutes() - minutesBefore);
-  return trigger;
+/** Sets up the "I prayed" button and the two channels; returns the channel to use, if there is one. */
+const prepare = async (): Promise<string | undefined> => {
+  const { language: lng, reminderSound } = useUserStore.getState().settings;
+  await Notifications.setNotificationCategoryAsync(CATEGORY, [
+    { identifier: PRAYED, buttonTitle: i18n.t('prayer.notifications.prayedAction', { lng }), options: { opensAppToForeground: true } },
+  ]);
+  if (Platform.OS !== 'android') return undefined;
+  try {
+    for (const sound of [true, false]) {
+      await Notifications.setNotificationChannelAsync(channelFor(sound), {
+        name: i18n.t(sound ? 'prayer.notifications.channel' : 'prayer.notifications.channelSilent', { lng }),
+        importance: sound ? Notifications.AndroidImportance.HIGH : Notifications.AndroidImportance.DEFAULT,
+        // Left out, it is the phone's own sound; null is silence.
+        ...(sound ? {} : { sound: null }),
+      });
+    }
+    return channelFor(reminderSound);
+  } catch (error) {
+    // Expo Go 58 cannot make channels. A reminder on Android's fallback channel is far better than none.
+    console.warn('[Reminders] no channel', error);
+    return undefined;
+  }
 };
 
-const localizePrayerName = (language: SupportedLanguage, prayerKey: string) =>
-  i18n.t(`prayer.${prayerKey}`, { lng: language, defaultValue: prayerKey });
+/** Since Android 14 a new app may only be on time to the minute once its user allows exact alarms. */
+export const remindersAreExact = async () =>
+  Platform.OS !== 'android' || (await Notifications.getExactAlarmPermissionsAsync()).granted;
+export const askForExactReminders = async () => {
+  const { granted } = await Notifications.requestExactAlarmPermissionsAsync();
+  // Those already planned were planned as approximate ones.
+  if (granted) syncReminders();
+  return granted;
+};
 
-const buildNotificationBody = (language: SupportedLanguage, prayerKey: string, minutesBefore: number) => {
-  const prayerName = localizePrayerName(language, prayerKey);
+const content = (reminder: Reminder): Notifications.NotificationContentInput => {
+  const { language: lng, notificationMinutesBefore: minutes, reminderSound } = useUserStore.getState().settings;
+  const prayer = i18n.t(`prayer.${reminder.prayer}`, { lng });
+  const isPrayer = reminder.kind === 'prayer';
+  return {
+    title: isPrayer ? prayer : i18n.t('prayer.notifications.quranTitle', { lng }),
+    body: !isPrayer
+      ? i18n.t('prayer.notifications.quranBody', { lng })
+      : minutes > 0
+        ? i18n.t('prayer.notifications.bodyBefore', { lng, prayer, minutes })
+        : i18n.t('prayer.notifications.bodyNow', { lng, prayer }),
+    sound: reminderSound ? 'default' : false,
+    categoryIdentifier: isPrayer ? CATEGORY : undefined,
+    data: { kind: reminder.kind, prayer: reminder.prayer, dateKey: reminder.dateKey },
+  };
+};
 
-  if (minutesBefore <= 0) {
-    return i18n.t('prayer.notifications.bodyNow', {
-      lng: language,
-      prayer: prayerName,
-      defaultValue: `It is time for ${prayerName}.`,
+const sync = async () => {
+  const { settings } = useUserStore.getState();
+  if (!settings.hasCompletedOnboarding) return;
+  const prayer = usePrayerStore.getState();
+  const quran = useQuranStore.getState();
+  const now = new Date();
+  const place = settings.location;
+  const plan = planReminders({
+    now,
+    place,
+    method: settings.prayerCalculationMethod,
+    offsets: settings.prayerOffsets,
+    prayersEnabled: settings.prayerNotificationsEnabled,
+    minutesBefore: settings.notificationMinutesBefore,
+    log: prayer.log,
+    prayerPaused: isPrayerPaused(prayer),
+    quranAfter: settings.quranReminderAfter,
+    quranDoneToday: todayReading(quran, zonedNow(now, place?.timezone).dateKey).done,
+    quranPaused: isQuranPaused(quran),
+  });
+
+  const wanted = new Set(plan.map((item) => item.id));
+  for (const { identifier } of await Notifications.getAllScheduledNotificationsAsync()) {
+    if (!wanted.has(identifier)) await Notifications.cancelScheduledNotificationAsync(identifier);
+  }
+  if (plan.length === 0 || !(await allowed())) return;
+  const channelId = await prepare();
+  for (const reminder of plan) {
+    await Notifications.scheduleNotificationAsync({
+      identifier: reminder.id,
+      content: content(reminder),
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DATE,
+        date: reminder.at,
+        channelId,
+      },
     });
   }
-
-  return i18n.t('prayer.notifications.bodyBefore', {
-    lng: language,
-    prayer: prayerName,
-    minutes: minutesBefore,
-    defaultValue: `${prayerName} is in ${minutesBefore} minutes.`,
-  });
 };
 
-export const ensureNotificationPermissions = async () => {
-  if (isWeb) {
-    return false;
-  }
-
-  const current = await Notifications.getPermissionsAsync();
-
-  if (current.granted || current.ios?.status === Notifications.IosAuthorizationStatus.PROVISIONAL) {
-    return true;
-  }
-
-  const requested = await Notifications.requestPermissionsAsync();
-  return requested.granted || requested.ios?.status === Notifications.IosAuthorizationStatus.PROVISIONAL;
+let queue: Promise<void> = Promise.resolve();
+let waiting: ReturnType<typeof setTimeout> | undefined;
+/** Rebuilds the plan on the phone; no network. Quick changes in a row become one run. */
+export const syncReminders = () => {
+  if (!supported) return;
+  clearTimeout(waiting);
+  waiting = setTimeout(() => {
+    queue = queue.then(sync).catch((error) => console.warn('[Reminders]', error));
+  }, 600);
 };
 
-export const configurePrayerNotificationChannel = async (adhanSoundEnabled: boolean) => {
-  if (isWeb || Platform.OS !== 'android') {
-    return;
-  }
-
-  await Notifications.setNotificationChannelAsync(PRAYER_CHANNEL_ID, {
-    name: 'Prayer Reminders',
-    importance: Notifications.AndroidImportance.HIGH,
-    vibrationPattern: [0, 250, 250, 250],
-    sound: adhanSoundEnabled ? 'default' : undefined,
-    lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
-  });
-};
-
-export const cancelPrayerNotifications = async () => {
-  if (isWeb) {
-    return;
-  }
-
-  const scheduled = await Notifications.getAllScheduledNotificationsAsync();
-  const prayerIds = scheduled
-    .filter((item) => item.content.data?.type === 'prayer-reminder')
-    .map((item) => item.identifier);
-
-  await Promise.all(prayerIds.map((identifier) => Notifications.cancelScheduledNotificationAsync(identifier)));
-};
-
-export const syncPrayerNotifications = async (settings: UserSettings) => {
-  if (isWeb) {
-    return { scheduled: 0, enabled: false, unsupported: true };
-  }
-
-  await cancelPrayerNotifications();
-
-  if (!settings.prayerNotificationsEnabled || !settings.location) {
-    return { scheduled: 0, enabled: false };
-  }
-
-  const granted = await ensureNotificationPermissions();
-  if (!granted) {
-    return { scheduled: 0, enabled: false, permissionDenied: true };
-  }
-
-  await configurePrayerNotificationChannel(settings.adhanSoundEnabled !== false);
-
-  const today = new Date();
-  let scheduledCount = 0;
-
-  for (let offset = 0; offset < 7; offset++) {
-    const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
-    const prayerTimes = await PrayerService.getPrayerTimesByCoordinates(
-      settings.location.latitude,
-      settings.location.longitude,
-      settings.location.calculationMethod ?? settings.prayerCalculationMethod,
-      date
-    );
-
-    for (const prayerKey of PRAYER_NAMES) {
-      const trigger = buildTriggerDate(date, prayerTimes[prayerKey], settings.notificationMinutesBefore);
-
-      if (trigger <= new Date()) {
-        continue;
-      }
-
-      await Notifications.scheduleNotificationAsync({
-        content: {
-          title: i18n.t('prayer.notifications.title', {
-            lng: settings.language,
-            defaultValue: 'Prayer Reminder',
-          }),
-          body: buildNotificationBody(settings.language, prayerKey, settings.notificationMinutesBefore),
-          sound: settings.adhanSoundEnabled === false ? false : 'default',
-          data: {
-            type: 'prayer-reminder',
-            prayer: prayerKey,
-            date: prayerTimes.date,
-          },
-        },
-        trigger: Platform.select({
-          android: {
-            channelId: PRAYER_CHANNEL_ID,
-            type: Notifications.SchedulableTriggerInputTypes.DATE,
-            date: trigger,
-          },
-          default: {
-            type: Notifications.SchedulableTriggerInputTypes.DATE,
-            date: trigger,
-          },
-        }) as Notifications.NotificationTriggerInput,
-      });
-
-      scheduledCount++;
+/** Marks the prayer when "I prayed" is tapped, also when that tap opened the app. */
+export const listenForPrayed = (): (() => void) => {
+  if (!supported) return () => {};
+  const handle = (response: Notifications.NotificationResponse | null) => {
+    if (response?.actionIdentifier !== PRAYED) return;
+    const { prayer, dateKey } = response.notification.request.content.data as { prayer?: PrayerKey; dateKey?: string };
+    const { location, prayerCalculationMethod: method, prayerOffsets } = useUserStore.getState().settings;
+    if (prayer && dateKey && location && hasBegun(new Date(), location, method, dateKey, prayer, prayerOffsets)) {
+      const clock = zonedNow(new Date(), location.timezone);
+      const { prayerDay } = prayerMoment(clock, timesFor(location, method, clock.dateKey, prayerOffsets));
+      usePrayerStore.getState().markPrayed(dateKey, prayer, prayerDay);
     }
-  }
-
-  return { scheduled: scheduledCount, enabled: true };
+    void Notifications.dismissNotificationAsync(response.notification.request.identifier);
+    Notifications.clearLastNotificationResponse();
+  };
+  handle(Notifications.getLastNotificationResponse());
+  const subscription = Notifications.addNotificationResponseReceivedListener(handle);
+  return () => subscription.remove();
 };
 
-export const sendTestPrayerNotification = async (settings: UserSettings) => {
-  if (isWeb) {
-    return { sent: false, unsupported: true };
-  }
-
-  const granted = await ensureNotificationPermissions();
-
-  if (!granted) {
-    return { sent: false, permissionDenied: true };
-  }
-
-  await configurePrayerNotificationChannel(settings.adhanSoundEnabled !== false);
-
+export const sendTestReminder = async (): Promise<'sent' | 'denied' | 'web'> => {
+  if (!supported) return 'web';
+  if (!(await allowed())) return 'denied';
+  const channelId = await prepare();
+  const { language: lng, reminderSound } = useUserStore.getState().settings;
   await Notifications.scheduleNotificationAsync({
     content: {
-      title: i18n.t('prayer.notifications.title', {
-        lng: settings.language,
-        defaultValue: 'Prayer Reminder',
-      }),
-      body: i18n.t('prayer.notifications.testBody', {
-        lng: settings.language,
-        defaultValue: 'This is a test prayer reminder from ImaanRising.',
-      }),
-      sound: settings.adhanSoundEnabled === false ? false : 'default',
-      data: {
-        type: 'prayer-reminder-test',
-      },
+      title: i18n.t('prayer.notifications.title', { lng }),
+      body: i18n.t('prayer.notifications.testBody', { lng }),
+      sound: reminderSound ? 'default' : false,
     },
-    trigger: Platform.select({
-      android: {
-        channelId: PRAYER_CHANNEL_ID,
-        type: Notifications.SchedulableTriggerInputTypes.DATE,
-        date: new Date(Date.now() + 1000),
-      },
-      default: {
-        type: Notifications.SchedulableTriggerInputTypes.DATE,
-        date: new Date(Date.now() + 1000),
-      },
-    }) as Notifications.NotificationTriggerInput,
+    trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: 2, channelId },
   });
-
-  return { sent: true };
+  return 'sent';
 };

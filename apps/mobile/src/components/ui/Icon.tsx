@@ -10,7 +10,7 @@
  */
 
 import React from 'react';
-import { View, StyleSheet, ViewStyle } from 'react-native';
+import { View, StyleSheet, StyleProp, ViewStyle } from 'react-native';
 import { Feather, MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../contexts/theme.context';
 
@@ -44,7 +44,7 @@ interface IconProps {
   set?: IconSet;
   size?: IconSize | number;
   color?: string;
-  style?: ViewStyle;
+  style?: StyleProp<ViewStyle>;
 }
 
 // -----------------------------------------------------------------------------
@@ -110,50 +110,4 @@ export function Icon({
   };
 
   return <View style={style}>{renderIcon()}</View>;
-}
-
-// -----------------------------------------------------------------------------
-// Preset Islamic Icons
-// -----------------------------------------------------------------------------
-
-/**
- * Mosque icon - for prayer times
- */
-export function MosqueIcon({ size = 'md', color }: Omit<IconProps, 'name' | 'set'>) {
-  return <Icon name="mosque" set="material" size={size} color={color} />;
-}
-
-/**
- * Quran icon - for Quran section
- */
-export function QuranIcon({ size = 'md', color }: Omit<IconProps, 'name' | 'set'>) {
-  return <Icon name="book-open" set="feather" size={size} color={color} />;
-}
-
-/**
- * Prayer hands icon - for duas
- */
-export function DuaIcon({ size = 'md', color }: Omit<IconProps, 'name' | 'set'>) {
-  return <Icon name="hands-pray" set="material" size={size} color={color} />;
-}
-
-/**
- * Compass icon - for Qibla
- */
-export function QiblaIcon({ size = 'md', color }: Omit<IconProps, 'name' | 'set'>) {
-  return <Icon name="compass" set="feather" size={size} color={color} />;
-}
-
-/**
- * Tasbeeh/Counter icon
- */
-export function TasbeehIcon({ size = 'md', color }: Omit<IconProps, 'name' | 'set'>) {
-  return <Icon name="counter" set="material" size={size} color={color} />;
-}
-
-/**
- * Bookmark icon - for saved verses
- */
-export function BookmarkIcon({ size = 'md', color }: Omit<IconProps, 'name' | 'set'>) {
-  return <Icon name="bookmark" set="feather" size={size} color={color} />;
 }

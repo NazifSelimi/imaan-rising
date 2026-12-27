@@ -11,6 +11,7 @@ use App\Models\HadithTranslation;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 
 class HadithController extends Controller
 {
@@ -51,7 +52,7 @@ class HadithController extends Controller
 
         $dataset = $this->resolveDataset($locale, false);
         if ($dataset) {
-            $count = $dataset->entries()->count();
+            $count = $dataset->sahihEntries()->count();
 
             if ($count > 0) {
                 $collections->push([
@@ -84,7 +85,7 @@ class HadithController extends Controller
         if ($collection === 'encyclopedia') {
             $dataset = $this->resolveDataset($locale, false);
 
-            if (! $dataset || $dataset->entries()->count() === 0) {
+            if (! $dataset || $dataset->sahihEntries()->count() === 0) {
                 return response()->json([
                     'data' => [],
                     'meta' => [
@@ -99,7 +100,7 @@ class HadithController extends Controller
                     'number' => 1,
                     'name' => $dataset->display_name ?: 'Curated Hadiths',
                     'englishName' => $dataset->display_name ?: 'Curated Hadiths',
-                    'hadithCount' => $dataset->entries()->count(),
+                    'hadithCount' => $dataset->sahihEntries()->count(),
                 ]],
                 'meta' => array_merge($this->transformDatasetMeta($dataset), [
                     'collection' => 'encyclopedia',
@@ -148,16 +149,18 @@ class HadithController extends Controller
     {
         $validated = $request->validate([
             'locale' => ['nullable', 'string', 'max:8'],
-            'limit' => ['nullable', 'integer', 'min:1', 'max:500'],
+            'limit' => ['nullable', 'integer', 'min:1', 'max:1000'],
+            'offset' => ['nullable', 'integer', 'min:0'],
         ]);
 
         $locale = $validated['locale'] ?? 'en';
-        $limit = (int) ($validated['limit'] ?? 500);
+        $limit = (int) ($validated['limit'] ?? 1000);
+        $offset = (int) ($validated['offset'] ?? 0);
 
         if ($collection === 'encyclopedia') {
             $dataset = $this->resolveDataset($locale, false);
 
-            if (! $dataset || $dataset->entries()->count() === 0) {
+            if (! $dataset || $dataset->sahihEntries()->count() === 0) {
                 return response()->json([
                     'data' => [],
                     'meta' => [
@@ -167,9 +170,10 @@ class HadithController extends Controller
                 ]);
             }
 
-            $entries = $dataset->entries()
+            $entries = $dataset->sahihEntries()
                 ->orderBy('hadith_number')
                 ->orderBy('id')
+                ->offset($offset)
                 ->limit($limit)
                 ->get();
 
@@ -202,6 +206,7 @@ class HadithController extends Controller
             ->where('book_number', $bookNumber)
             ->whereHas('translations', fn ($query) => $query->where('locale', $locale))
             ->orderBy('hadith_number')
+            ->offset($offset)
             ->limit($limit)
             ->get();
 
@@ -253,7 +258,7 @@ class HadithController extends Controller
 
         $dataset = $this->resolveDataset($locale);
 
-        $entries = $dataset->entries()
+        $entries = $dataset->sahihEntries()
             ->orderBy('hadith_number')
             ->orderBy('id')
             ->limit($limit)
@@ -274,7 +279,7 @@ class HadithController extends Controller
         $locale = $validated['locale'] ?? 'en';
         $dataset = $this->resolveDataset($locale);
 
-        $entry = $dataset->entries()
+        $entry = $dataset->sahihEntries()
             ->whereKey($entryId)
             ->firstOrFail();
 
@@ -298,11 +303,11 @@ class HadithController extends Controller
 
         if ($collection === null || $collection === 'encyclopedia') {
             $dataset = $this->resolveDataset($locale, true);
-            $count = $dataset?->entries()->count() ?? 0;
+            $count = $dataset?->sahihEntries()->count() ?? 0;
 
             if ($dataset && $count > 0) {
                 $dayOfYear = (int) $date->format('z');
-                $entry = $dataset->entries()
+                $entry = $dataset->sahihEntries()
                     ->orderBy('hadith_number')
                     ->orderBy('id')
                     ->skip($dayOfYear % $count)
@@ -330,16 +335,13 @@ class HadithController extends Controller
         abort_if($eligibleCollections->isEmpty(), 404, "No canonical Hadith entries are available for locale [{$locale}].");
 
         $collectionModel = $eligibleCollections[$dayOfYear % $eligibleCollections->count()];
-        $count = $this->canonicalEntryCount($collectionModel, $locale);
-        abort_if($count === 0, 404, "No canonical Hadith entries are available for collection [{$collectionModel->slug}] and locale [{$locale}].");
+        $ids = $this->selfContainedIds($collectionModel, $locale);
+        abort_if($ids === [], 404, "No canonical Hadith entries are available for collection [{$collectionModel->slug}] and locale [{$locale}].");
 
+        // Steps through the whole collection instead of staying in its first book.
         $entry = HadithEntry::query()
             ->with(['collection:id,slug,name,arabic_name', 'translations'])
-            ->where('collection_id', $collectionModel->id)
-            ->whereHas('translations', fn ($query) => $query->where('locale', $locale))
-            ->orderBy('hadith_number')
-            ->skip($dayOfYear % $count)
-            ->firstOrFail();
+            ->findOrFail($ids[($dayOfYear * 37) % count($ids)]);
 
         return response()->json([
             'data' => $this->transformCanonicalEntry($entry, $locale),
@@ -364,10 +366,10 @@ class HadithController extends Controller
 
         if ($collection === null || $collection === 'encyclopedia') {
             $dataset = $this->resolveDataset($locale, true);
-            $count = $dataset?->entries()->count() ?? 0;
+            $count = $dataset?->sahihEntries()->count() ?? 0;
 
             if ($dataset && $count > 0) {
-                $entry = $dataset->entries()
+                $entry = $dataset->sahihEntries()
                     ->inRandomOrder()
                     ->firstOrFail();
 
@@ -392,10 +394,7 @@ class HadithController extends Controller
 
         $entry = HadithEntry::query()
             ->with(['collection:id,slug,name,arabic_name', 'translations'])
-            ->where('collection_id', $collectionModel->id)
-            ->whereHas('translations', fn ($query) => $query->where('locale', $locale))
-            ->inRandomOrder()
-            ->firstOrFail();
+            ->findOrFail(collect($this->selfContainedIds($collectionModel, $locale))->random());
 
         return response()->json([
             'data' => $this->transformCanonicalEntry($entry, $locale),
@@ -415,27 +414,29 @@ class HadithController extends Controller
             'limit' => ['nullable', 'integer', 'min:1', 'max:100'],
         ]);
 
-        $query = trim($validated['q']);
+        // % and _ are ordinary characters in a search, not wildcards.
+        $query = addcslashes(trim($validated['q']), '%_\\');
         $locale = $validated['locale'] ?? 'en';
         $collection = $validated['collection'] ?? null;
         $limit = (int) ($validated['limit'] ?? 20);
 
+        $searchDataset = fn (HadithLanguageDataset $dataset, int $limit) => $dataset->sahihEntries()
+            ->where(function ($builder) use ($query) {
+                $builder
+                    ->where('text', 'like', "%{$query}%")
+                    ->orWhere('title', 'like', "%{$query}%")
+                    ->orWhere('explanation', 'like', "%{$query}%")
+                    ->orWhere('benefits', 'like', "%{$query}%");
+            })
+            ->limit($limit)
+            ->get()
+            ->map(fn (HadithLanguageEntry $entry) => $this->transformEntry($entry));
+
         if ($collection === 'encyclopedia') {
             $dataset = $this->resolveDataset($locale, true);
 
-            $entries = $dataset->entries()
-                ->where(function ($builder) use ($query) {
-                    $builder
-                        ->where('text', 'like', "%{$query}%")
-                        ->orWhere('title', 'like', "%{$query}%")
-                        ->orWhere('explanation', 'like', "%{$query}%")
-                        ->orWhere('benefits', 'like', "%{$query}%");
-                })
-                ->limit($limit)
-                ->get();
-
             return response()->json([
-                'data' => $entries->map(fn (HadithLanguageEntry $entry) => $this->transformEntry($entry)),
+                'data' => $searchDataset($dataset, $limit),
                 'meta' => $this->transformDatasetMeta($dataset),
             ]);
         }
@@ -460,8 +461,14 @@ class HadithController extends Controller
             ->limit($limit)
             ->get();
 
+        $found = $entries->map(fn (HadithEntry $entry) => $this->transformCanonicalEntry($entry, $locale))->toBase();
+        // Without a chosen collection every collection of this language is searched; most languages have only the encyclopedia.
+        if ($collection === null && $found->count() < $limit && ($dataset = $this->resolveDataset($locale, false))) {
+            $found = $found->concat($searchDataset($dataset, $limit - $found->count()));
+        }
+
         return response()->json([
-            'data' => $entries->map(fn (HadithEntry $entry) => $this->transformCanonicalEntry($entry, $locale)),
+            'data' => $found->values(),
             'meta' => [
                 'requested_locale' => $locale,
                 'collection' => $collection,
@@ -548,6 +555,39 @@ class HadithController extends Controller
             ->count();
     }
 
+    /**
+     * Entries that can be read on their own. Bukhari and Muslim also list many that only say "the same was
+     * narrated through another chain"; those stay in their books but are never the daily or random hadith.
+     *
+     * @return list<int>
+     */
+    private function selfContainedIds(HadithCollection $collection, string $locale): array
+    {
+        return Cache::remember("hadith.self-contained.{$collection->id}.{$locale}", now()->addDay(), function () use ($collection, $locale) {
+            $all = [];
+            $readable = [];
+            $rows = HadithEntry::query()
+                ->join('hadith_translations as t', 't.hadith_entry_id', '=', 'hadith_entries.id')
+                ->where('collection_id', $collection->id)
+                ->where('t.locale', $locale)
+                ->orderBy('hadith_number')
+                ->orderBy('hadith_entries.id')
+                ->toBase()
+                ->select('hadith_entries.id', 'arabic_text', 't.text')
+                ->cursor();
+            foreach ($rows as $row) {
+                $all[$row->id] = $row->id;
+                $arabic = preg_replace('/[\x{064B}-\x{065F}\x{0670}\x{0640}]/u', '', (string) $row->arabic_text);
+                $refersElsewhere = preg_match('/بمثل|مثله|مثل حديث|مثل معناه|نحوه|نحو حديث|بنحو|بمعنا|بمعنى|بهذا ال[إا]سناد|بهذا الحديث|وساق|فذكر الحديث|الحديث بطوله/u', $arabic);
+                if (! $refersElsewhere && mb_strlen($row->text) >= 120) {
+                    $readable[$row->id] = $row->id;
+                }
+            }
+
+            return array_values($readable ?: $all);
+        });
+    }
+
     private function canonicalAuthor(string $slug): string
     {
         return match ($slug) {
@@ -587,8 +627,9 @@ class HadithController extends Controller
             'benefits' => $entry->benefits,
             'benefits_ar' => $entry->benefits_ar,
             'narrator' => $entry->narrator,
-            'grade' => $entry->grade,
-            'grade_source' => $entry->grade_source,
+            // Only sahih entries get this far; the source's own wording is kept beside it.
+            'grade' => 'Sahih',
+            'grade_source' => trim((string) $entry->grade, "[] \t\n"),
             'reference' => $entry->source_reference ?? ($entry->hadith_number ? "Hadith {$entry->hadith_number}" : 'Curated Hadith'),
             'external_link' => $entry->external_link,
             'verification_status' => $entry->verification_status,

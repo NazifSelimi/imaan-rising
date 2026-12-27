@@ -13,7 +13,6 @@ class SystemController extends Controller
             'ok' => true,
             'app' => config('app.name'),
             'environment' => app()->environment(),
-            'version' => app()->version(),
             'timestamp' => now()->toIso8601String(),
         ]);
     }
@@ -28,7 +27,6 @@ class SystemController extends Controller
                 'mobile_scheme' => config('app.mobile_scheme'),
             ],
             'features' => [
-                'prayer_times' => true,
                 'quran' => true,
                 'hadith' => true,
                 'authentication' => false,

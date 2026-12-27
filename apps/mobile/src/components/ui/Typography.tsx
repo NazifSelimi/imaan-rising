@@ -10,12 +10,14 @@
  */
 
 import React from 'react';
-import { Text, StyleSheet, TextStyle, TextProps } from 'react-native';
+import { Text, StyleSheet, StyleProp, TextStyle, TextProps } from 'react-native';
 import { useTheme } from '../../contexts/theme.context';
 
 // -----------------------------------------------------------------------------
 // Types
 // -----------------------------------------------------------------------------
+
+export const ARABIC_FONT = 'AmiriQuran_400Regular';
 
 type TypographyVariant = 
   | 'h1' 
@@ -41,7 +43,7 @@ interface TypographyProps extends TextProps {
   color?: TextColor;
   center?: boolean;
   bold?: boolean;
-  style?: TextStyle;
+  style?: StyleProp<TextStyle>;
 }
 
 // -----------------------------------------------------------------------------
@@ -57,7 +59,7 @@ export function Typography({
   style,
   ...props
 }: TypographyProps) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
 
   // Get variant-specific styles
   const getVariantStyles = (): TextStyle => {
@@ -123,8 +125,7 @@ export function Typography({
         return {
           fontSize: 28,
           fontWeight: '400',
-          lineHeight: 52,
-          fontFamily: 'System', // Will be replaced with Arabic font
+          fontFamily: ARABIC_FONT,
           textAlign: 'right',
           writingDirection: 'rtl',
         };
@@ -132,8 +133,7 @@ export function Typography({
         return {
           fontSize: 22,
           fontWeight: '400',
-          lineHeight: 40,
-          fontFamily: 'System',
+          fontFamily: ARABIC_FONT,
           textAlign: 'right',
           writingDirection: 'rtl',
         };
@@ -141,8 +141,7 @@ export function Typography({
         return {
           fontSize: 26,
           fontWeight: '400',
-          lineHeight: 46,
-          fontFamily: 'System',
+          fontFamily: ARABIC_FONT,
           textAlign: 'right',
           writingDirection: 'rtl',
         };
@@ -150,8 +149,7 @@ export function Typography({
         return {
           fontSize: 30,
           fontWeight: '400',
-          lineHeight: 54,
-          fontFamily: 'System',
+          fontFamily: ARABIC_FONT,
           textAlign: 'right',
           writingDirection: 'rtl',
         };
@@ -159,8 +157,7 @@ export function Typography({
         return {
           fontSize: 38,
           fontWeight: '400',
-          lineHeight: 64,
-          fontFamily: 'System',
+          fontFamily: ARABIC_FONT,
           textAlign: 'right',
           writingDirection: 'rtl',
         };
@@ -179,9 +176,11 @@ export function Typography({
       case 'muted':
         return { color: colors.textMuted };
       case 'accent':
-        return { color: colors.primary };
+        // The brand green is too dark for text on a dark background.
+        return { color: isDark ? '#8FC3AB' : colors.primary };
       case 'gold':
-        return { color: colors.gold };
+        // Bright gold cannot be read on white.
+        return { color: isDark ? colors.gold : '#80640F' };
       case 'error':
         return { color: colors.error };
       case 'success':
@@ -191,85 +190,28 @@ export function Typography({
     }
   };
 
+  // The Quran font needs 2.45 times its size per line, and its lowest marks reach a little further. With less,
+  // iPhones cut off vowel marks, so this always wins over other styles.
+  const variantStyle = getVariantStyles();
+  const arabicSize = variant.startsWith('arabic') ? (StyleSheet.flatten([variantStyle, style])?.fontSize ?? 28) : 0;
+  const arabicSpace = arabicSize ? { lineHeight: Math.ceil(arabicSize * 2.45), paddingBottom: Math.ceil(arabicSize * 0.22) } : undefined;
+
   return (
     <Text
       {...props}
       style={[
-        getVariantStyles(),
+        variantStyle,
         getColorStyles(),
         center && styles.center,
         bold && styles.bold,
         style,
+        arabicSpace,
       ]}
     >
       {children}
     </Text>
   );
 }
-
-// -----------------------------------------------------------------------------
-// Convenience Components
-// -----------------------------------------------------------------------------
-
-/**
- * Arabic text component specifically for Quran verses
- * Handles RTL direction and appropriate font
- */
-export function ArabicText({
-  children,
-  size = 'large',
-  style,
-  ...props
-}: {
-  children: React.ReactNode;
-  size?: 'small' | 'large';
-  style?: TextStyle;
-} & TextProps) {
-  return (
-    <Typography
-      variant={size === 'large' ? 'arabic' : 'arabicSmall'}
-      style={style}
-      {...props}
-    >
-      {children}
-    </Typography>
-  );
-}
-
-/**
- * Surah/Chapter name in Arabic calligraphy style
- */
-export function SurahTitle({
-  children,
-  style,
-  ...props
-}: {
-  children: React.ReactNode;
-  style?: TextStyle;
-} & TextProps) {
-  const { colors } = useTheme();
-  
-  return (
-    <Typography
-      variant="arabic"
-      style={[
-        {
-          fontSize: 36,
-          lineHeight: 60,
-          color: colors.primary,
-        },
-        style,
-      ]}
-      {...props}
-    >
-      {children}
-    </Typography>
-  );
-}
-
-// -----------------------------------------------------------------------------
-// Styles
-// -----------------------------------------------------------------------------
 
 const styles = StyleSheet.create({
   center: {

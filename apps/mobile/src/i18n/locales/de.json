@@ -1,337 +1,200 @@
 {
   "common": {
-    "appName": "ImaanRising",
-    "welcome": "Willkommen",
     "continue": "Weiter",
     "back": "Zurück",
     "previous": "Vorherige",
     "next": "Nächste",
     "done": "Fertig",
-    "save": "Speichern",
     "cancel": "Abbrechen",
-    "delete": "Löschen",
-    "edit": "Bearbeiten",
-    "search": "Suchen",
     "noResults": "Keine Ergebnisse gefunden",
     "loading": "Laden...",
-    "error": "Fehler",
     "retry": "Erneut versuchen",
-    "settings": "Einstellungen",
-    "home": "Startseite",
     "today": "Heute",
-    "yesterday": "Gestern",
     "tomorrow": "Morgen",
-    "sharedVia": "Geteilt über ImaanRising"
+    "sharedVia": "Geteilt über Imaan Rising",
+    "copy": "Kopieren",
+    "share": "Teilen",
+    "now": "Zur Gebetszeit",
+    "male": "Bruder",
+    "female": "Schwester",
+    "close": "Schließen",
+    "all": "Alle",
+    "offline": "Du bist offline. Dieser Bereich braucht Internet."
   },
   "support": {
     "favoritesTitle": "Favoriten",
-    "savedHadith": "{{count}} gespeicherte Hadithe",
     "noFavorites": "Noch keine Favoriten.",
-    "historyTitle": "Verlauf",
-    "recentReads": "{{count}} zuletzt gelesen",
     "noReadingHistory": "Noch kein Leseverlauf.",
-    "randomHadithTitle": "Zufälliger Hadith",
-    "loadAnother": "Weiteren Laden",
-    "searchHadithTitle": "Hadith Suchen",
     "searchHadithPlaceholder": "Hadith-Text suchen",
     "noSearchResults": "Keine Hadithe passen zu deiner Suche.",
-    "searchCollectionsPrompt": "Durchsuche Bukhari und Muslim.",
     "tasbeehHistoryTitle": "Tasbih-Verlauf",
-    "completedSessions": "{{count}} abgeschlossene Sitzungen",
     "noTasbeehSessions": "Noch keine Tasbih-Sitzungen."
   },
-  
   "onboarding": {
-    "welcome": {
-      "title": "Assalamu Alaikum",
-      "subtitle": "Willkommen bei ImaanRising",
-      "description": "Ihr Begleiter für spirituelles Wachstum und Verbindung mit Allah"
-    },
-    "language": {
-      "title": "Wählen Sie Ihre Sprache",
-      "subtitle": "Wählen Sie Ihre bevorzugte Sprache"
-    },
-    "gender": {
-      "title": "Personalisieren Sie Ihr Erlebnis",
-      "subtitle": "Dies hilft uns, relevante Inhalte und einen personalisierten Leitfaden bereitzustellen",
-      "male": "Bruder",
-      "female": "Schwester",
-      "maleDescription": "Islamische Führung für Brüder",
-      "femaleDescription": "Islamische Führung für Schwestern"
-    },
-    "location": {
-      "title": "Standort Festlegen",
-      "subtitle": "Für genaue Gebetszeiten",
-      "detectLocation": "Meinen Standort Erkennen",
-      "enterManually": "Manuell Eingeben",
-      "searching": "Suche Ihren Standort...",
-      "locationFound": "Standort gefunden",
-      "permissionDenied": "Standortberechtigung verweigert. Bitte geben Sie Ihre Stadt manuell ein."
-    },
-    "notifications": {
-      "title": "Bleiben Sie Verbunden",
-      "subtitle": "Aktivieren Sie Benachrichtigungen für Gebetszeiten",
-      "enable": "Benachrichtigungen Aktivieren",
-      "skip": "Jetzt Überspringen"
-    },
-    "complete": {
-      "title": "Alles Bereit!",
-      "subtitle": "Beginnen Sie Ihre spirituelle Reise",
-      "startButton": "Reise Beginnen"
-    }
+    "selectLanguage": "Wähle deine Sprache",
+    "languageDescription": "App, Quranübersetzung und Hadithe richten sich danach.",
+    "selectGender": "Bruder oder Schwester?",
+    "genderDescription": "Das bleibt auf deinem Handy.",
+    "genderInfo": "Es bestimmt nur, welche Optionen du siehst, etwa das Pausieren der Gebetsübersicht.",
+    "selectLocation": "Wo betest du?",
+    "locationDescription": "Die Gebetszeiten werden auf deinem Handy für diesen Ort berechnet.",
+    "autoDetect": "Meine Stadt finden",
+    "useGPS": "Nutzt einmal den Standort deines Handys",
+    "searchCity": "Stadt suchen",
+    "locationFailed": "Dein Standort war nicht verfügbar. Wähle deine Stadt aus der Liste.",
+    "tagline": "Gebet und Quran, jeden Tag ein wenig",
+    "feature1": "Lies jeden Tag ein paar Ayat",
+    "feature2": "Halte deine fünf Gebete ein",
+    "feature3": "Dhikr, Bittgebete und Sahih-Hadithe",
+    "getStarted": "Beginnen",
+    "disclaimer": "Kein Konto. Dein Fortschritt bleibt auf diesem Handy."
   },
-  
   "tabs": {
-    "home": "Start",
     "quran": "Quran",
     "prayer": "Gebet",
-    "hadith": "Hadith",
-    "more": "Mehr"
+    "hadith": "Hadith"
   },
-
-  "appShell": {
-    "homeCards": {
-      "prayer": "Gebetszeiten, Serie und Qibla-Richtung anhand deines Standorts.",
-      "quran": "Surenliste, Lesefortschritt, Übersetzungen und Rezitation.",
-      "hadith": "Hadith des Tages und authentische Sammlungen.",
-      "tasbeeh": "Dhikr-Zähler und Sitzungsverlauf.",
-      "duas": "Tägliche Bittgebete nach Anlass geordnet.",
-      "calendar": "Hijri-Datum und wichtige islamische Ereignisse.",
-      "names": "Asma ul Husna mit Bedeutungen."
-    }
-  },
-  
-  "home": {
-    "greeting": {
-      "morning": "Guten Morgen",
-      "afternoon": "Guten Tag",
-      "evening": "Guten Abend"
-    },
-    "nextPrayer": "Nächstes Gebet",
-    "inTime": "in {{time}}",
-    "todayProgress": "Heutiger Fortschritt",
-    "ayahsRead": "{{count}} Ayat Gelesen",
-    "dailyGoal": "Tagesziel: {{count}} Ayat",
-    "continueReading": "Weiterlesen",
-    "dailyHadith": "Hadith des Tages",
-    "prayerTimes": "Gebetszeiten",
-    "quickActions": {
-      "title": "Schnellaktionen",
-      "quran": "Quran Lesen",
-      "qibla": "Qibla Finden",
-      "tasbeeh": "Tasbih",
-      "duas": "Tägliche Duas"
-    },
-    "streak": {
-      "title": "Ihre Serie",
-      "days": "{{count}} Tage",
-      "keepGoing": "Weiter so!"
-    },
-    "hasanat": {
-      "title": "Gesamte Hasanat",
-      "earned": "{{count}} Belohnungen verdient"
-    }
-  },
-  
   "quran": {
     "title": "Der Heilige Quran",
-    "surahList": "Surah-Liste",
-    "juzList": "Juz-Liste",
     "bookmarks": "Lesezeichen",
-    "lastRead": "Zuletzt Gelesen",
-    "continueFrom": "Weiter bei {{surah}} - Ayah {{ayah}}",
-    "searchPlaceholder": "Surah oder Ayah suchen...",
-    "surah": "Surah",
     "ayah": "Ayah",
-    "ayahs": "Ayat",
     "juz": "Juz",
     "page": "Seite",
     "meccan": "Mekkanisch",
     "medinan": "Medinensisch",
     "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-    "translation": "Übersetzung",
-    "transliteration": "Transliteration",
-    "audio": "Audio",
-    "play": "Abspielen",
-    "pause": "Pause",
-    "playAll": "Alles Abspielen",
-    "repeat": "Wiederholen",
-    "previousAyah": "Zurück",
-    "nextAyah": "Weiter",
+    "pause": "Ziel pausieren",
     "playAyah": "Ayah Abspielen",
     "pauseAyah": "Ayah Pausieren",
-    "locationInQuran": "Stelle im Quran",
-    "ayahActions": "Ayah-Aktionen",
-    "translationUnavailable": "Für diese Ayah ist keine Übersetzung verfügbar.",
-    "hizbQuarter": "Hizb-Viertel",
-    "settings": {
-      "title": "Leseeinstellungen",
-      "fontSize": "Schriftgröße",
-      "showTranslation": "Übersetzung Anzeigen",
-      "showTransliteration": "Transliteration Anzeigen",
-      "reciter": "Rezitator",
-      "translation": "Übersetzung"
-    },
     "bookmark": {
       "add": "Lesezeichen Hinzufügen",
       "remove": "Lesezeichen Entfernen",
-      "addNote": "Notiz Hinzufügen",
-      "noBookmarks": "Noch keine Lesezeichen",
       "noBookmarksDesc": "Tippen Sie auf das Lesezeichen-Symbol bei einem Vers, um ihn hier zu speichern"
     },
-    "progress": {
-      "title": "Ihr Fortschritt",
-      "completed": "{{percentage}}% Abgeschlossen",
-      "totalAyahs": "{{read}} von {{total}} Ayat",
-      "completedSurahs": "{{count}} Suren Abgeschlossen"
-    }
+    "searchSurah": "Nach Name oder Nummer suchen",
+    "surahs": "Suren",
+    "ayahCount": "Ayat: {{count}}",
+    "totalRead": "Gelesene Ayat: {{count}} / {{total}}",
+    "surahsDone": "Beendete Suren: {{count}} / 114",
+    "dailyGoal": "Tagesziel",
+    "dailyGoalHelp": "Wenig, aber regelmäßig, genügt.",
+    "reminder": "Erinnere mich nach",
+    "reminderNone": "Keine Erinnerung",
+    "pauseHelp": "Für Reise oder Krankheit. Deine Serie wartet auf dich.",
+    "paused": "Ziel pausiert",
+    "resume": "Ziel fortsetzen",
+    "readerSettings": "Leseeinstellungen",
+    "arabicFontSize": "Größe des arabischen Textes",
+    "showTranslation": "Übersetzung",
+    "showTransliteration": "Transliteration",
+    "reciter": "Rezitator",
+    "notes": "Anmerkungen",
+    "playing": "Wird rezitiert",
+    "audioFailed": "Die Rezitation konnte nicht geladen werden. Sie braucht Internet.",
+    "surahFinished": "Du hast das Ende dieser Sure erreicht.",
+    "source": "Text und Übersetzung"
   },
-  
   "prayer": {
-    "title": "Gebetszeiten",
     "fajr": "Fajr",
     "sunrise": "Sonnenaufgang",
     "dhuhr": "Dhuhr",
     "asr": "Asr",
     "maghrib": "Maghrib",
     "isha": "Isha",
-    "completedCount": "{{count}} / {{total}} Gebete abgeschlossen",
-    "noProgressForDay": "Für diesen Tag wurde kein Gebetsfortschritt gespeichert.",
-    "fullDay": "Voller Tag",
-    "partialDay": "Teilweiser Tag",
-    "now": "Jetzt",
-    "upcoming": "Kommend",
-    "passed": "Vergangen",
-    "timeUntil": "{{time}} bis {{prayer}}",
-    "tracker": {
-      "title": "Gebetstracker",
-      "markComplete": "Als Gebetet Markieren",
-      "markIncomplete": "Als Nicht Gebetet Markieren",
-      "completed": "Abgeschlossen",
-      "pending": "Ausstehend",
-      "todaysPrayers": "Heutige Gebete",
-      "streak": "Gebetsserie",
-      "streakDays": "{{count}} Tage"
-    },
     "qibla": {
       "title": "Qibla-Richtung",
       "facing": "Sie schauen zur Qibla",
       "notFacing": "Drehen Sie sich zur Qibla",
       "degrees": "{{degrees}}° von Norden",
-      "distance": "{{distance}} km nach Mekka",
-      "calibrate": "Kompass Kalibrieren"
+      "distance": "{{distance}} km nach Mekka"
     },
     "calendar": {
-      "title": "Gebetskalender",
-      "monthly": "Monatsansicht",
-      "hijriDate": "Hijri-Datum"
-    },
-    "settings": {
-      "title": "Gebetseinstellungen",
-      "calculationMethod": "Berechnungsmethode",
-      "notifications": "Gebetsbenachrichtigungen",
-      "notificationTime": "{{minutes}} Minuten vorher benachrichtigen",
-      "adhanSound": "Adhan-Ton"
+      "title": "Gebetskalender"
     },
     "notifications": {
       "title": "Gebetserinnerung",
       "bodyBefore": "{{prayer}} ist in {{minutes}} Minuten.",
       "bodyNow": "Es ist Zeit für {{prayer}}.",
-      "testBody": "Dies ist eine Test-Gebetserinnerung von ImaanRising."
-    }
+      "testBody": "Dies ist eine Test-Gebetserinnerung von Imaan Rising.",
+      "prayedAction": "Ich habe gebetet",
+      "quranTitle": "Deine Ayat für heute",
+      "quranBody": "Ein ruhiger Moment mit dem Quran.",
+      "channel": "Gebetserinnerungen",
+      "channelSilent": "Stille Gebetserinnerungen",
+      "denied": "Mitteilungen für diese App sind in den Handyeinstellungen ausgeschaltet.",
+      "webOnly": "Erinnerungen funktionieren in der Handy-App.",
+      "exactTitle": "Erinnerungen auf die Minute",
+      "exactBody": "Android kann Erinnerungen um einige Minuten verzögern. Erlaube genaue Alarme, damit sie pünktlich kommen."
+    },
+    "viewMonthly": "Monat und vergangene Tage",
+    "prayed": "Gebetet",
+    "qada": "Nachgeholt",
+    "longest": "Längste: {{count}}",
+    "habit": "Deine Gebetsgewohnheit",
+    "focusTitle": "Welchen Gebeten soll die Serie folgen?",
+    "focusHelp": "Alle fünf Gebete sind Pflicht. Die Gewohnheit kannst du Schritt für Schritt aufbauen.",
+    "pause": "Gebete pausieren",
+    "pauseHelp": "Nur für Menstruation und Wochenbettblutung, wenn das Gebet entfällt. Deine Serie wartet, Erinnerungen schweigen, und das bleibt auf deinem Handy.",
+    "paused": "Gebete sind pausiert",
+    "resume": "Gebete fortsetzen",
+    "notYet": "Die Zeit hat noch nicht begonnen.",
+    "localAdjust": "An deine Moschee anpassen",
+    "localAdjustHelp": "Füge Minuten hinzu oder ziehe sie ab, wenn deine Moschee andere Zeiten hat."
   },
-
   "qibla": {
-    "direction": "Richtung",
-    "distanceToKaaba": "Entfernung zur Kaaba",
-    "kaaba": "Qibla gefunden",
-    "locationPermissionDenied": "Für die Berechnung der Qibla wird eine Standortfreigabe benötigt.",
     "magnetometerUnavailable": "Der Kompass ist auf diesem Gerät nicht verfügbar.",
-    "initError": "Die Qibla-Richtung konnte nicht initialisiert werden.",
-    "calibrationTip": "Bewege dein Telefon in einer Acht, um die Kompassgenauigkeit zu verbessern."
+    "calibrationTip": "Bewege dein Telefon in einer Acht, um die Kompassgenauigkeit zu verbessern.",
+    "north": "N"
   },
-  
   "hadith": {
-    "title": "Hadith",
     "collections": "Sammlungen",
     "bukhari": "Sahih al-Bukhari",
     "muslim": "Sahih Muslim",
-    "bukhariDesc": "Die authentischste Hadith-Sammlung",
-    "muslimDesc": "Die zweit-authentischste Sammlung",
-    "books": "Bücher",
-    "hadithNumber": "Hadith #{{number}}",
     "narrator": "Überlieferer",
-    "grade": "Grad",
     "sahih": "Sahih (Authentisch)",
-    "reference": "Referenz",
     "explanation": "Erläuterung",
     "benefits": "Nutzen",
     "encyclopedia": "Enzyklopädie Authentischer Hadithe",
     "bookLabel": "Buch {{number}}",
     "countLabel": "{{count}} Hadithe",
-    "share": "Hadith Teilen",
-    "favorite": "Zu Favoriten Hinzufügen",
-    "daily": "Hadith des Tages",
     "random": "Zufälliger Hadith",
     "search": "Hadith Suchen",
-    "noResults": "Kein Hadith gefunden",
-    "loadMore": "Mehr Laden"
+    "loadingBooks": "Bücher werden geladen…",
+    "loadingHadiths": "Hadithe werden geladen…",
+    "failedToLoad": "Die Hadithe konnten nicht geladen werden.",
+    "explore": "Entdecken",
+    "dailyHadith": "Hadith des Tages",
+    "randomHadith": "Anderer Hadith",
+    "history": "Verlauf",
+    "noBooksAvailable": "Diese Sammlung gibt es noch nicht in deiner Sprache.",
+    "noHadithsFound": "Hier gibt es noch keine Hadithe.",
+    "infoNote": "Es werden nur als sahih eingestufte Hadithe gezeigt.",
+    "addToFavorites": "Zu Favoriten hinzufügen",
+    "removeFromFavorites": "Aus Favoriten entfernen",
+    "encyclopediaSource": "HadeethEnc.com"
   },
-  
   "tasbeeh": {
     "title": "Tasbih-Zähler",
-    "count": "{{count}}",
-    "target": "Ziel: {{target}}",
     "completed": "Abgeschlossen!",
     "reset": "Zurücksetzen",
-    "presets": "Voreinstellungen",
-    "custom": "Eigener Dhikr",
-    "afterPrayer": "Nach dem Gebet",
-    "morning": "Morgen-Adhkar",
-    "evening": "Abend-Adhkar",
     "history": "Verlauf",
-    "totalToday": "Heute Gesamt: {{count}}"
+    "changeDhikr": "Dhikr wechseln",
+    "complete": "Speichern",
+    "streak": "Tage in Folge",
+    "tapToCount": "Zum Zählen tippen",
+    "today": "Heute",
+    "totalDhikr": "Insgesamt"
   },
-  
-  "names": {
-    "title": "99 Namen Allahs",
-    "subtitle": "Asma ul Husna",
-    "name": "Name",
-    "meaning": "Bedeutung",
-    "learnMore": "Mehr Erfahren",
-    "playAudio": "Audio Abspielen"
-  },
-  
   "duas": {
     "title": "Tägliche Duas",
-    "categories": {
-      "morning": "Morgen-Duas",
-      "evening": "Abend-Duas",
-      "sleep": "Vor dem Schlafen",
-      "wakeUp": "Beim Aufwachen",
-      "food": "Essen und Trinken",
-      "travel": "Reisen",
-      "mosque": "Moschee",
-      "general": "Allgemein"
-    },
-    "arabic": "Arabisch",
-    "transliteration": "Transliteration",
-    "translation": "Übersetzung",
-    "occasion": "Anlass",
-    "source": "Quelle"
+    "source": "Quelle",
+    "subtitle": "Aus Quran und Sunna",
+    "search": "Bittgebete suchen",
+    "noResults": "Kein Bittgebet passt zu deiner Suche."
   },
-  
   "calendar": {
     "title": "Islamischer Kalender",
-    "hijri": "Hijri-Kalender",
-    "gregorian": "Gregorianisch",
-    "today": "Heute",
-    "daysUntil": "{{count}} Tage",
     "inDays": "In {{days}} Tagen",
-    "holiday": "Feiertag",
-    "observance": "Gedenktag",
-    "historical": "Historisch",
-    "event": "Ereignis",
     "importantDates": "Wichtige Daten",
     "hijriMonths": "Hijri-Monate",
     "blessedDays": "Gesegnete Tage",
@@ -348,61 +211,67 @@
       "10": "Schawwal",
       "11": "Dhu l-Qada",
       "12": "Dhu l-Hiddscha"
-    }
+    },
+    "hijriAdjust": "Anpassung des Hidschri-Datums",
+    "hijriAdjustHelp": "Die Daten folgen dem Umm-al-Qura-Kalender. Verschiebe sie um einen Tag, wenn deine Gemeinde abweicht."
   },
-  
   "settings": {
     "title": "Einstellungen",
-    "subtitle": "Sprache, Darstellung und App-Einstellungen",
-    "profile": "Profil",
-    "profileLanguage": "Sprache: {{value}}",
-    "profileTheme": "Design: {{value}}",
-    "profileLocation": "Standort: {{value}}",
-    "notSet": "Nicht festgelegt",
     "language": "Sprache",
-    "theme": "Design",
     "appearance": "Darstellung",
-    "themeOptions": {
-      "light": "Hell",
-      "dark": "Dunkel",
-      "system": "System"
-    },
     "notifications": "Benachrichtigungen",
     "prayerNotifications": "Gebetsbenachrichtigungen",
-    "dailyReminder": "Tägliche Erinnerung",
     "location": "Standort",
     "locationHelp": "Wähle die nächstgelegene Stadt für genauere Gebetszeiten.",
-    "updateLocation": "Standort Aktualisieren",
-    "useCurrentLocation": "Aktuellen Standort Verwenden",
-    "searchCity": "Stadt suchen",
     "calculationMethod": "Berechnungsmethode",
     "calculationMethodHelp": "Passe dies an, wenn die Zeiten deiner örtlichen Moschee von der Standardberechnung abweichen.",
-    "moreSection": "Mehr",
-    "about": "Über",
-    "version": "Version",
-    "privacy": "Datenschutzrichtlinie",
-    "terms": "Nutzungsbedingungen",
-    "contact": "Kontakt",
-    "rateApp": "App Bewerten",
-    "share": "Mit Freunden Teilen",
     "resetData": "Alle Daten Zurücksetzen",
-    "resetButton": "Einstellungen Zurücksetzen",
-    "resetWarning": "Dies löscht all Ihren Fortschritt und Ihre Einstellungen"
+    "resetTitle": "Alles löschen?",
+    "resetBody": "Deine Gebete, dein Lesefortschritt, Lesezeichen, Favoriten und Einstellungen auf diesem Handy werden gelöscht. Das kann nicht rückgängig gemacht werden.",
+    "resetConfirm": "Löschen",
+    "reminderSound": "Erinnerungston",
+    "testSent": "Testerinnerung gesendet.",
+    "testNotification": "Test-Erinnerung Senden",
+    "themeSystem": "System",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel"
   },
-
   "contentNotice": {
     "title": "Hinweis Zum Inhalt",
     "body": "Bedeutungen und Erläuterungen werden zum Nachdenken und Lernen bereitgestellt, basierend auf unserem Verständnis und den verfügbaren Quellen.",
     "verify": "Wenn du Zweifel hast, prüfe dies bitte mit vertrauenswürdigen Gelehrten oder primären islamischen Quellen.",
     "primary": "Der arabische Text und angegebene Quellen bleiben maßgeblich."
   },
-  
   "errors": {
-    "network": "Netzwerkfehler. Bitte überprüfen Sie Ihre Verbindung.",
-    "server": "Serverfehler. Bitte versuchen Sie es später erneut.",
-    "location": "Standort konnte nicht ermittelt werden.",
-    "permission": "Berechtigung verweigert.",
-    "notFound": "Nicht gefunden.",
     "generic": "Etwas ist schiefgegangen. Bitte versuchen Sie es erneut."
+  },
+  "time": {
+    "hoursMinutes": "{{h}} Std {{m}} Min",
+    "minutes": "{{m}} Min"
+  },
+  "today": {
+    "title": "Heute",
+    "nextPrayer": "Nächstes Gebet",
+    "sunriseNext": "Sonnenaufgang",
+    "in": "in {{time}}",
+    "chooseCity": "Wähle deine Stadt",
+    "chooseCityHelp": "Die Gebetszeiten erscheinen, sobald deine Stadt feststeht.",
+    "tapWhenPrayed": "Tippe auf ein Licht, wenn du gebetet hast.",
+    "allPrayed": "Alle fünf Gebete heute. Möge Allah sie annehmen.",
+    "yesterdayOpen": "Gestern: {{count}} / 5. Tippe, um ein nachgeholtes Gebet einzutragen.",
+    "quranToday": "Quran heute",
+    "ayahsOfGoal": "Ayat: {{count}} / {{goal}}",
+    "goalDone": "Für heute geschafft. Alhamdulillah.",
+    "start": "Mit dem Lesen beginnen",
+    "continueAt": "Weiter: {{surah}}, {{ayah}}",
+    "streak": "Tage in Folge: {{count}}",
+    "dua": "Bittgebet des Tages",
+    "more": "Mehr"
+  },
+  "asmaUlHusna": {
+    "title": "Die Namen Allahs",
+    "subtitle": "Asma ul-Husna",
+    "search": "Name oder Bedeutung suchen",
+    "noResults": "Kein Name passt zu deiner Suche."
   }
 }

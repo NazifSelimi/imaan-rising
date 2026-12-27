@@ -1,0 +1,15 @@
+[Unit]
+Description=PHP for imaanrising.cloud
+After=network.target mysql.service mariadb.service
+[Service]
+Type=notify
+ExecStart=/usr/sbin/php-fpm8.4 --nodaemonize --fpm-config /etc/imaan/php-fpm.conf
+ExecReload=/bin/kill -USR2 $MAINPID
+RuntimeDirectory=imaan
+LogsDirectory=imaan
+MemoryMax=600M
+CPUQuota=100%
+PrivateTmp=yes
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target

@@ -1,229 +1,58 @@
-/**
- * ImaanRising - Hadith Store
- * 
- * Zustand store for managing Hadith state across the app.
- * Handles favorites, reading history, and daily hadith.
- */
-
 import { create } from 'zustand/index.js';
 import { persist, createJSONStorage } from 'zustand/middleware.js';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type {
-  Hadith,
-  HadithBook,
-  HadithCollection,
-  HadithCollectionSummary,
-  SupportedLanguage,
-} from '@/src/types';
+import type { Hadith } from '@/src/types';
+import { STORAGE_KEYS } from '@/src/constants/storage';
 
-// ============================================
-// Types
-// ============================================
-
-interface HadithReadHistory {
-  hadithId: number;
-  collection: HadithCollection;
-  readAt: string;
-  hadith?: Hadith;
-}
-
-interface HadithState {
-  // Favorites
+interface HadithData {
   favorites: Hadith[];
-  
-  // Reading history
-  readingHistory: HadithReadHistory[];
-  
-  // Daily hadith
-  dailyHadith: Hadith | null;
-  dailyHadithDate: string | null;
-  
-  // Selected collection for browsing
-  selectedCollection: HadithCollection;
-  collectionSummariesByLanguage: Partial<Record<SupportedLanguage, HadithCollectionSummary[]>>;
-  booksByLanguageAndCollection: Record<string, HadithBook[]>;
-  hadithsByLanguageAndBook: Record<string, Hadith[]>;
-  
-  // Actions
-  addToFavorites: (hadith: Hadith) => void;
-  removeFromFavorites: (hadithId: number, collection: HadithCollection) => void;
-  isFavorite: (hadithId: number, collection: HadithCollection) => boolean;
-  
+  history: { at: string; hadith: Hadith }[];
+  /** Last good answers of the small lists and the daily hadith, so they open offline. */
+  saved: Record<string, unknown>;
+}
+interface HadithState extends HadithData {
+  toggleFavorite: (hadith: Hadith) => void;
   addToHistory: (hadith: Hadith) => void;
   clearHistory: () => void;
-  
-  setDailyHadith: (hadith: Hadith) => void;
-  setSelectedCollection: (collection: HadithCollection) => void;
-  setCollectionSummaries: (language: SupportedLanguage, collections: HadithCollectionSummary[]) => void;
-  getCollectionSummaries: (language: SupportedLanguage) => HadithCollectionSummary[] | null;
-  setBooks: (language: SupportedLanguage, collection: HadithCollection, books: HadithBook[]) => void;
-  getBooks: (language: SupportedLanguage, collection: HadithCollection) => HadithBook[] | null;
-  setHadithsByBook: (language: SupportedLanguage, collection: HadithCollection, bookNumber: number, hadiths: Hadith[]) => void;
-  getHadithsByBook: (language: SupportedLanguage, collection: HadithCollection, bookNumber: number) => Hadith[] | null;
-  
-  // Computed
-  getFavoritesByCollection: (collection: HadithCollection) => Hadith[];
-  getRecentHistory: (limit?: number) => HadithReadHistory[];
+  save: (key: string, value: unknown) => void;
+  reset: () => void;
 }
 
-// ============================================
-// Store
-// ============================================
+const INITIAL: HadithData = { favorites: [], history: [], saved: {} };
+export const sameHadith = (a: Hadith, b: Hadith) => a.id === b.id && a.collection === b.collection;
 
 export const useHadithStore = create<HadithState>()(
   persist(
-    (set, get) => ({
-      // Initial state
-      favorites: [],
-      readingHistory: [],
-      dailyHadith: null,
-      dailyHadithDate: null,
-      selectedCollection: 'bukhari',
-      collectionSummariesByLanguage: {},
-      booksByLanguageAndCollection: {},
-      hadithsByLanguageAndBook: {},
-
-      // Add hadith to favorites
-      addToFavorites: (hadith: Hadith) => {
-        const { favorites } = get();
-        const exists = favorites.some(
-          (h) => h.id === hadith.id && h.collection === hadith.collection
-        );
-        
-        if (!exists) {
-          set({ favorites: [...favorites, hadith] });
-        }
-      },
-
-      // Remove hadith from favorites
-      removeFromFavorites: (hadithId: number, collection: HadithCollection) => {
-        const { favorites } = get();
-        set({
-          favorites: favorites.filter(
-            (h) => !(h.id === hadithId && h.collection === collection)
-          ),
-        });
-      },
-
-      // Check if hadith is favorited
-      isFavorite: (hadithId: number, collection: HadithCollection) => {
-        const { favorites } = get();
-        return favorites.some(
-          (h) => h.id === hadithId && h.collection === collection
-        );
-      },
-
-      // Add hadith to reading history
-      addToHistory: (hadith: Hadith) => {
-        const { readingHistory } = get();
-        
-        // Remove if already exists to avoid duplicates
-        const filteredHistory = readingHistory.filter(
-          (h) => !(h.hadithId === hadith.id && h.collection === hadith.collection)
-        );
-        
-        // Add to beginning of history
-        const newEntry: HadithReadHistory = {
-          hadithId: hadith.id,
-          collection: hadith.collection,
-          readAt: new Date().toISOString(),
-          hadith,
-        };
-        
-        // Keep only last 100 items
-        const updatedHistory = [newEntry, ...filteredHistory].slice(0, 100);
-        
-        set({ readingHistory: updatedHistory });
-      },
-
-      // Clear reading history
-      clearHistory: () => {
-        set({ readingHistory: [] });
-      },
-
-      // Set daily hadith
-      setDailyHadith: (hadith: Hadith) => {
-        const today = new Date().toISOString().split('T')[0];
-        set({
-          dailyHadith: hadith,
-          dailyHadithDate: today,
-        });
-      },
-
-      // Set selected collection
-      setSelectedCollection: (collection: HadithCollection) => {
-        set({ selectedCollection: collection });
-      },
-
-      setCollectionSummaries: (language, collections) => {
+    (set) => ({
+      ...INITIAL,
+      toggleFavorite: (hadith) =>
         set((state) => ({
-          collectionSummariesByLanguage: {
-            ...state.collectionSummariesByLanguage,
-            [language]: collections,
-          },
-        }));
-      },
-
-      getCollectionSummaries: (language) => {
-        const { collectionSummariesByLanguage } = get();
-        return collectionSummariesByLanguage[language] ?? null;
-      },
-
-      setBooks: (language, collection, books) => {
-        const key = `${language}:${collection}`;
+          favorites: state.favorites.some((item) => sameHadith(item, hadith))
+            ? state.favorites.filter((item) => !sameHadith(item, hadith))
+            : [hadith, ...state.favorites],
+        })),
+      addToHistory: (hadith) =>
         set((state) => ({
-          booksByLanguageAndCollection: {
-            ...state.booksByLanguageAndCollection,
-            [key]: books,
-          },
-        }));
-      },
-
-      getBooks: (language, collection) => {
-        const { booksByLanguageAndCollection } = get();
-        return booksByLanguageAndCollection[`${language}:${collection}`] ?? null;
-      },
-
-      setHadithsByBook: (language, collection, bookNumber, hadiths) => {
-        const key = `${language}:${collection}:${bookNumber}`;
-        set((state) => ({
-          hadithsByLanguageAndBook: {
-            ...state.hadithsByLanguageAndBook,
-            [key]: hadiths,
-          },
-        }));
-      },
-
-      getHadithsByBook: (language, collection, bookNumber) => {
-        const { hadithsByLanguageAndBook } = get();
-        return hadithsByLanguageAndBook[`${language}:${collection}:${bookNumber}`] ?? null;
-      },
-
-      // Get favorites by collection
-      getFavoritesByCollection: (collection: HadithCollection) => {
-        const { favorites } = get();
-        return favorites.filter((h) => h.collection === collection);
-      },
-
-      // Get recent history
-      getRecentHistory: (limit: number = 10) => {
-        const { readingHistory } = get();
-        return readingHistory.slice(0, limit);
-      },
+          history: [
+            { at: new Date().toISOString(), hadith },
+            ...state.history.filter((item) => !sameHadith(item.hadith, hadith)),
+          ].slice(0, 100),
+        })),
+      clearHistory: () => set({ history: [] }),
+      save: (key, value) => set((state) => ({ saved: { ...state.saved, [key]: value } })),
+      reset: () => set(INITIAL),
     }),
     {
-      name: '@imaanrising/hadith_store',
+      name: STORAGE_KEYS.HADITH,
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (state) => ({
-        favorites: state.favorites,
-        readingHistory: state.readingHistory,
-        dailyHadith: state.dailyHadith,
-        dailyHadithDate: state.dailyHadithDate,
-        selectedCollection: state.selectedCollection,
-        collectionSummariesByLanguage: state.collectionSummariesByLanguage,
-        booksByLanguageAndCollection: state.booksByLanguageAndCollection,
-        hadithsByLanguageAndBook: state.hadithsByLanguageAndBook,
-      }),
+      version: 1,
+      migrate: (stored, version) => {
+        if (version >= 1) return stored as HadithState;
+        // The old copies came from before the sahih filter, so only favorites from the two Sahihs can be trusted.
+        const old = (stored ?? {}) as { favorites?: Hadith[] };
+        return { ...INITIAL, favorites: (old.favorites ?? []).filter((item) => item.collection !== 'encyclopedia') } as HadithState;
+      },
+      partialize: ({ favorites, history, saved }) => ({ favorites, history, saved }) as HadithState,
     }
   )
 );

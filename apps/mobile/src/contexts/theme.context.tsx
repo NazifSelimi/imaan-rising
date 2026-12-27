@@ -1,27 +1,13 @@
-/**
- * =============================================================================
- * IMAAN RISING - Theme Context
- * =============================================================================
- * 
- * Provides theme management (light/dark mode) throughout the app.
- * 
- * LARAVEL BACKEND INTEGRATION:
- * - User theme preferences should be synced with the backend
- * - Endpoint: PUT /api/user/preferences
- * - Payload: { theme: 'light' | 'dark' | 'system' }
- * 
- * =============================================================================
- */
+/** Light and dark colors. The choice itself lives in the user settings. */
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useMemo } from 'react';
 import { useColorScheme } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useUserStore } from '@/src/stores/user.store';
 
 // -----------------------------------------------------------------------------
 // Types
 // -----------------------------------------------------------------------------
 
-type ThemeMode = 'light' | 'dark' | 'system';
 
 interface ThemeColors {
   // Primary brand colors
@@ -60,11 +46,8 @@ interface ThemeColors {
 }
 
 interface ThemeContextType {
-  mode: ThemeMode;
   isDark: boolean;
   colors: ThemeColors;
-  setMode: (mode: ThemeMode) => void;
-  toggleTheme: () => void;
 }
 
 // -----------------------------------------------------------------------------
@@ -94,7 +77,7 @@ const lightColors: ThemeColors = {
   // Text - Deep charcoals for readability
   text: '#1A1A1A',
   textSecondary: '#4A4A4A',
-  textMuted: '#8A8A8A',
+  textMuted: '#6A6A66',
   
   // Status colors
   success: '#2D5A45',
@@ -133,7 +116,7 @@ const darkColors: ThemeColors = {
   // Text - Light colors for dark mode
   text: '#F5F5F5',
   textSecondary: '#B0B0B0',
-  textMuted: '#707070',
+  textMuted: '#9C9C9C',
   
   // Status colors (slightly adjusted for dark)
   success: '#4A7A65',
@@ -156,122 +139,19 @@ const darkColors: ThemeColors = {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-const THEME_STORAGE_KEY = '@imaan_rising_theme';
-
-// -----------------------------------------------------------------------------
-// Provider Component
-// -----------------------------------------------------------------------------
-
-interface ThemeProviderProps {
-  children: React.ReactNode;
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const system = useColorScheme();
+  const mode = useUserStore((state) => state.settings.theme);
+  const isDark = mode === 'system' ? system === 'dark' : mode === 'dark';
+  const value = useMemo(() => ({ isDark, colors: isDark ? darkColors : lightColors }), [isDark]);
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
-export function ThemeProvider({ children }: ThemeProviderProps) {
-  const systemColorScheme = useColorScheme();
-  const [mode, setModeState] = useState<ThemeMode>('system');
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  // Load saved theme preference on mount
-  useEffect(() => {
-    loadThemePreference();
-  }, []);
-
-  /**
-   * Load theme preference from AsyncStorage
-   * TODO: Also fetch from Laravel backend when user is authenticated
-   */
-  const loadThemePreference = async () => {
-    try {
-      const savedMode = await AsyncStorage.getItem(THEME_STORAGE_KEY);
-      if (savedMode && ['light', 'dark', 'system'].includes(savedMode)) {
-        setModeState(savedMode as ThemeMode);
-      }
-    } catch (error) {
-      console.error('[ImaanRising] Failed to load theme preference:', error);
-    } finally {
-      setIsLoaded(true);
-    }
-  };
-
-  /**
-   * Save theme preference to AsyncStorage
-   * 
-   * LARAVEL INTEGRATION:
-   * When connected to backend, also sync to:
-   * PUT /api/user/preferences
-   * { theme: mode }
-   */
-  const setMode = async (newMode: ThemeMode) => {
-    try {
-      await AsyncStorage.setItem(THEME_STORAGE_KEY, newMode);
-      setModeState(newMode);
-      
-      // TODO: Sync with Laravel backend
-      // await apiClient.put('/user/preferences', { theme: newMode });
-    } catch (error) {
-      console.error('[ImaanRising] Failed to save theme preference:', error);
-    }
-  };
-
-  /**
-   * Toggle between light and dark modes
-   * If currently on system, switches to opposite of system preference
-   */
-  const toggleTheme = () => {
-    if (mode === 'system') {
-      setMode(systemColorScheme === 'dark' ? 'light' : 'dark');
-    } else {
-      setMode(mode === 'dark' ? 'light' : 'dark');
-    }
-  };
-
-  // Calculate actual dark mode state
-  const isDark = mode === 'system' 
-    ? systemColorScheme === 'dark' 
-    : mode === 'dark';
-
-  // Select appropriate color palette
-  const colors = isDark ? darkColors : lightColors;
-
-  // Don't render children until theme is loaded to prevent flash
-  if (!isLoaded) {
-    return null;
-  }
-
-  return (
-    <ThemeContext.Provider 
-      value={{ 
-        mode, 
-        isDark, 
-        colors, 
-        setMode, 
-        toggleTheme 
-      }}
-    >
-      {children}
-    </ThemeContext.Provider>
-  );
-}
-
-// -----------------------------------------------------------------------------
-// Hook
-// -----------------------------------------------------------------------------
-
-/**
- * Custom hook to access theme context
- * @throws Error if used outside ThemeProvider
- */
 export function useTheme() {
   const context = useContext(ThemeContext);
-  if (context === undefined) {
-    throw new Error('useTheme must be used within a ThemeProvider');
-  }
+  if (!context) throw new Error('useTheme must be used within a ThemeProvider');
   return context;
 }
 
-// -----------------------------------------------------------------------------
-// Exports
-// -----------------------------------------------------------------------------
-
 export { lightColors, darkColors };
-export type { ThemeMode, ThemeColors, ThemeContextType };
+export type { ThemeColors, ThemeContextType };

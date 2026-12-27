@@ -1,337 +1,200 @@
 {
   "common": {
-    "appName": "ImaanRising",
-    "welcome": "Dobrodošli",
     "continue": "Nastavi",
     "back": "Nazad",
     "previous": "Prethodno",
     "next": "Dalje",
     "done": "Gotovo",
-    "save": "Spremi",
     "cancel": "Otkaži",
-    "delete": "Obriši",
-    "edit": "Uredi",
-    "search": "Pretraži",
     "noResults": "Nema pronađenih rezultata",
     "loading": "Učitavanje...",
-    "error": "Greška",
     "retry": "Pokušaj ponovo",
-    "settings": "Postavke",
-    "home": "Početna",
     "today": "Danas",
-    "yesterday": "Juče",
     "tomorrow": "Sutra",
-    "sharedVia": "Podijeljeno putem ImaanRising"
+    "sharedVia": "Podijeljeno putem Imaan Rising",
+    "copy": "Kopiraj",
+    "share": "Podijeli",
+    "now": "U vrijeme namaza",
+    "male": "Brat",
+    "female": "Sestra",
+    "close": "Zatvori",
+    "all": "Sve",
+    "offline": "Niste na mreži. Za ovaj dio je potreban internet."
   },
   "support": {
     "favoritesTitle": "Favoriti",
-    "savedHadith": "{{count}} sačuvanih hadisa",
     "noFavorites": "Još nema favorita.",
-    "historyTitle": "Historija",
-    "recentReads": "{{count}} nedavnih čitanja",
     "noReadingHistory": "Još nema historije čitanja.",
-    "randomHadithTitle": "Nasumični Hadis",
-    "loadAnother": "Učitaj Još Jedan",
-    "searchHadithTitle": "Pretraži Hadis",
     "searchHadithPlaceholder": "Pretraži tekst hadisa",
     "noSearchResults": "Nijedan hadis ne odgovara vašoj pretrazi.",
-    "searchCollectionsPrompt": "Pretraži Buhariju i Muslima.",
     "tasbeehHistoryTitle": "Historija Tespiha",
-    "completedSessions": "{{count}} završenih sesija",
     "noTasbeehSessions": "Još nema sesija tespiha."
   },
-  
   "onboarding": {
-    "welcome": {
-      "title": "Esselamu Alejkum",
-      "subtitle": "Dobrodošli u ImaanRising",
-      "description": "Vaš pratilac za duhovni rast i povezanost sa Allahom"
-    },
-    "language": {
-      "title": "Izaberite Jezik",
-      "subtitle": "Odaberite željeni jezik"
-    },
-    "gender": {
-      "title": "Personalizirajte Iskustvo",
-      "subtitle": "Ovo nam pomaže da pružimo relevantan sadržaj i personaliziranog vodiča",
-      "male": "Brat",
-      "female": "Sestra",
-      "maleDescription": "Islamsko vodstvo prilagođeno braći",
-      "femaleDescription": "Islamsko vodstvo prilagođeno sestrama"
-    },
-    "location": {
-      "title": "Postavite Lokaciju",
-      "subtitle": "Za tačna vremena namaza",
-      "detectLocation": "Otkrij Moju Lokaciju",
-      "enterManually": "Unesi Ručno",
-      "searching": "Traženje vaše lokacije...",
-      "locationFound": "Lokacija pronađena",
-      "permissionDenied": "Dozvola za lokaciju odbijena. Molimo unesite grad ručno."
-    },
-    "notifications": {
-      "title": "Ostanite Povezani",
-      "subtitle": "Omogućite obavijesti za vremena namaza",
-      "enable": "Omogući Obavijesti",
-      "skip": "Preskoči za Sada"
-    },
-    "complete": {
-      "title": "Sve je Spremno!",
-      "subtitle": "Započnite svoje duhovno putovanje",
-      "startButton": "Započni Putovanje"
-    }
+    "selectLanguage": "Odaberite jezik",
+    "languageDescription": "Aplikacija, prijevod Kur’ana i hadisi bit će na tom jeziku.",
+    "selectGender": "Brat ili sestra?",
+    "genderDescription": "Ovo ostaje na vašem telefonu.",
+    "genderInfo": "Samo određuje koje opcije vidite, npr. pauziranje praćenja namaza.",
+    "selectLocation": "Gdje klanjate?",
+    "locationDescription": "Vremena namaza računaju se na vašem telefonu za ovo mjesto.",
+    "autoDetect": "Pronađi moj grad",
+    "useGPS": "Jednom koristi lokaciju telefona",
+    "searchCity": "Pretraži grad",
+    "locationFailed": "Lokacija nije dostupna. Odaberite grad s popisa.",
+    "tagline": "Namaz i Kur’an, svaki dan pomalo",
+    "feature1": "Čitajte nekoliko ajeta svaki dan",
+    "feature2": "Čuvajte svojih pet namaza",
+    "feature3": "Zikr, dove i sahih hadisi",
+    "getStarted": "Započni",
+    "disclaimer": "Bez računa. Vaš napredak ostaje na ovom telefonu."
   },
-  
   "tabs": {
-    "home": "Početna",
     "quran": "Kur'an",
     "prayer": "Namaz",
-    "hadith": "Hadis",
-    "more": "Više"
+    "hadith": "Hadis"
   },
-
-  "appShell": {
-    "homeCards": {
-      "prayer": "Vremena namaza, serija i pravac kible prema tvojoj lokaciji.",
-      "quran": "Lista sura, napredak u čitanju, prijevodi i učenje.",
-      "hadith": "Hadis dana i pregled autentičnih zbirki.",
-      "tasbeeh": "Brojač zikra i praćenje sesija.",
-      "duas": "Dnevne dove raspoređene po prilikama.",
-      "calendar": "Hidžretski datum i važni islamski događaji.",
-      "names": "Esmaul Husna sa značenjima."
-    }
-  },
-  
-  "home": {
-    "greeting": {
-      "morning": "Dobro Jutro",
-      "afternoon": "Dobar Dan",
-      "evening": "Dobra Večer"
-    },
-    "nextPrayer": "Sljedeći Namaz",
-    "inTime": "za {{time}}",
-    "todayProgress": "Današnji Napredak",
-    "ayahsRead": "{{count}} Ajeta Pročitano",
-    "dailyGoal": "Dnevni Cilj: {{count}} Ajeta",
-    "continueReading": "Nastavi Čitanje",
-    "dailyHadith": "Hadis Dana",
-    "prayerTimes": "Vremena Namaza",
-    "quickActions": {
-      "title": "Brze Akcije",
-      "quran": "Čitaj Kur'an",
-      "qibla": "Pronađi Kiblu",
-      "tasbeeh": "Tespih",
-      "duas": "Dnevne Dove"
-    },
-    "streak": {
-      "title": "Vaš Niz",
-      "days": "{{count}} dana",
-      "keepGoing": "Nastavi tako!"
-    },
-    "hasanat": {
-      "title": "Ukupno Hasanata",
-      "earned": "{{count}} nagrada zarađeno"
-    }
-  },
-  
   "quran": {
     "title": "Časni Kur'an",
-    "surahList": "Lista Sura",
-    "juzList": "Lista Džuzeva",
     "bookmarks": "Oznake",
-    "lastRead": "Zadnje Čitano",
-    "continueFrom": "Nastavi od {{surah}} - Ajet {{ayah}}",
-    "searchPlaceholder": "Pretraži Suru ili Ajet...",
-    "surah": "Sura",
     "ayah": "Ajet",
-    "ayahs": "Ajeta",
     "juz": "Džuz",
     "page": "Stranica",
     "meccan": "Mekanska",
     "medinan": "Medinska",
     "bismillah": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-    "translation": "Prijevod",
-    "transliteration": "Transliteracija",
-    "audio": "Audio",
-    "play": "Pokreni",
-    "pause": "Pauziraj",
-    "playAll": "Pokreni Sve",
-    "repeat": "Ponovi",
-    "previousAyah": "Prethodni",
-    "nextAyah": "Sljedeći",
+    "pause": "Pauziraj cilj",
     "playAyah": "Pusti Ajet",
     "pauseAyah": "Pauziraj Ajet",
-    "locationInQuran": "Mjesto u Kur'anu",
-    "ayahActions": "Radnje za Ajet",
-    "translationUnavailable": "Prijevod nije dostupan za ovaj ajet.",
-    "hizbQuarter": "Četvrtina Hizba",
-    "settings": {
-      "title": "Postavke Čitača",
-      "fontSize": "Veličina Fonta",
-      "showTranslation": "Prikaži Prijevod",
-      "showTransliteration": "Prikaži Transliteraciju",
-      "reciter": "Učač",
-      "translation": "Prijevod"
-    },
     "bookmark": {
       "add": "Dodaj Oznaku",
       "remove": "Ukloni Oznaku",
-      "addNote": "Dodaj Bilješku",
-      "noBookmarks": "Još nema oznaka",
       "noBookmarksDesc": "Dodirnite ikonu oznake na bilo kojem ajetu da ga spremite ovdje"
     },
-    "progress": {
-      "title": "Vaš Napredak",
-      "completed": "{{percentage}}% Završeno",
-      "totalAyahs": "{{read}} od {{total}} Ajeta",
-      "completedSurahs": "{{count}} Sura Završeno"
-    }
+    "searchSurah": "Pretraži po imenu ili broju",
+    "surahs": "Sure",
+    "ayahCount": "Ajeta: {{count}}",
+    "totalRead": "Pročitano ajeta: {{count}} / {{total}}",
+    "surahsDone": "Završenih sura: {{count}} / 114",
+    "dailyGoal": "Dnevni cilj",
+    "dailyGoalHelp": "Dovoljno je malo, ali redovno.",
+    "reminder": "Podsjeti me nakon",
+    "reminderNone": "Bez podsjetnika",
+    "pauseHelp": "Za putovanje ili bolest. Niz vas čeka.",
+    "paused": "Cilj pauziran",
+    "resume": "Nastavi cilj",
+    "readerSettings": "Postavke čitanja",
+    "arabicFontSize": "Veličina arapskog teksta",
+    "showTranslation": "Prijevod",
+    "showTransliteration": "Transliteracija",
+    "reciter": "Učač",
+    "notes": "Napomene",
+    "playing": "Sada se uči",
+    "audioFailed": "Učenje se nije učitalo. Potreban je internet.",
+    "surahFinished": "Stigli ste do kraja ove sure.",
+    "source": "Tekst i prijevod"
   },
-  
   "prayer": {
-    "title": "Vremena Namaza",
     "fajr": "Sabah",
     "sunrise": "Izlazak Sunca",
     "dhuhr": "Podne",
     "asr": "Ikindija",
     "maghrib": "Akšam",
     "isha": "Jacija",
-    "completedCount": "{{count}} / {{total}} namaza završeno",
-    "noProgressForDay": "Za ovaj dan nema zabilježenog napretka namaza.",
-    "fullDay": "Pun dan",
-    "partialDay": "Djelimičan dan",
-    "now": "Sada",
-    "upcoming": "Sljedeći",
-    "passed": "Prošao",
-    "timeUntil": "{{time}} do {{prayer}}",
-    "tracker": {
-      "title": "Praćenje Namaza",
-      "markComplete": "Označi kao Klanjan",
-      "markIncomplete": "Označi kao Neklanjan",
-      "completed": "Završeno",
-      "pending": "Na čekanju",
-      "todaysPrayers": "Današnji Namazi",
-      "streak": "Niz Namaza",
-      "streakDays": "{{count}} dana"
-    },
     "qibla": {
       "title": "Smjer Kible",
       "facing": "Gledate prema Kibli",
       "notFacing": "Okrenite se prema Kibli",
       "degrees": "{{degrees}}° od Sjevera",
-      "distance": "{{distance}} km do Meke",
-      "calibrate": "Kalibriraj Kompas"
+      "distance": "{{distance}} km do Meke"
     },
     "calendar": {
-      "title": "Kalendar Namaza",
-      "monthly": "Mjesečni Prikaz",
-      "hijriDate": "Hidžretski Datum"
-    },
-    "settings": {
-      "title": "Postavke Namaza",
-      "calculationMethod": "Metoda Izračuna",
-      "notifications": "Obavijesti za Namaz",
-      "notificationTime": "Obavijesti {{minutes}} minuta prije",
-      "adhanSound": "Zvuk Ezana"
+      "title": "Kalendar Namaza"
     },
     "notifications": {
       "title": "Podsjetnik za Namaz",
       "bodyBefore": "{{prayer}} je za {{minutes}} minuta.",
       "bodyNow": "Vrijeme je za {{prayer}}.",
-      "testBody": "Ovo je testni podsjetnik za namaz iz ImaanRisinga."
-    }
+      "testBody": "Ovo je testni podsjetnik za namaz iz Imaan Risinga.",
+      "prayedAction": "Klanjao/la sam",
+      "quranTitle": "Vaši ajeti za danas",
+      "quranBody": "Miran trenutak s Kur’anom.",
+      "channel": "Podsjetnici za namaz",
+      "channelSilent": "Tihi podsjetnici za namaz",
+      "denied": "Obavijesti za ovu aplikaciju su isključene u postavkama telefona.",
+      "webOnly": "Podsjetnici rade u aplikaciji na telefonu.",
+      "exactTitle": "Podsjetnici na minutu",
+      "exactBody": "Android može odgoditi podsjetnike za nekoliko minuta. Dozvolite tačne alarme da stižu na vrijeme."
+    },
+    "viewMonthly": "Mjesec i protekli dani",
+    "prayed": "Klanjano",
+    "qada": "Naklanjano",
+    "longest": "Najduže: {{count}}",
+    "habit": "Vaša navika namaza",
+    "focusTitle": "Koje namaze da prati niz?",
+    "focusHelp": "Svih pet namaza je obavezno. Naviku možete graditi jedan po jedan.",
+    "pause": "Pauziraj namaze",
+    "pauseHelp": "Samo za mjesečnicu i krvarenje nakon poroda, kada se namaz ne klanja. Niz čeka, podsjetnici šute, a ovo ostaje na vašem telefonu.",
+    "paused": "Namazi su pauzirani",
+    "resume": "Nastavi s namazom",
+    "notYet": "Njegovo vrijeme još nije nastupilo.",
+    "localAdjust": "Uskladi s vašom džamijom",
+    "localAdjustHelp": "Dodajte ili oduzmite minute ako se vremena vaše džamije razlikuju."
   },
-
   "qibla": {
-    "direction": "Smjer",
-    "distanceToKaaba": "Udaljenost do Kabe",
-    "kaaba": "Kibla je pronađena",
-    "locationPermissionDenied": "Dozvola za lokaciju je potrebna za izračun kible.",
     "magnetometerUnavailable": "Kompas nije dostupan na ovom uređaju.",
-    "initError": "Nije moguće pokrenuti smjer kible.",
-    "calibrationTip": "Pomičite telefon u obliku osmice kako biste poboljšali preciznost kompasa."
+    "calibrationTip": "Pomičite telefon u obliku osmice kako biste poboljšali preciznost kompasa.",
+    "north": "S"
   },
-  
   "hadith": {
-    "title": "Hadis",
     "collections": "Zbirke",
     "bukhari": "Sahih el-Buhari",
     "muslim": "Sahih Muslim",
-    "bukhariDesc": "Najvjerodostojnija zbirka hadisa",
-    "muslimDesc": "Druga najvjerodostojnija zbirka",
-    "books": "Knjige",
-    "hadithNumber": "Hadis #{{number}}",
     "narrator": "Prenosilac",
-    "grade": "Ocjena",
     "sahih": "Sahih (Vjerodostojan)",
-    "reference": "Referenca",
     "explanation": "Objašnjenje",
     "benefits": "Koristi",
     "encyclopedia": "Enciklopedija Autentičnih Hadisa",
     "bookLabel": "Knjiga {{number}}",
     "countLabel": "{{count}} hadisa",
-    "share": "Podijeli Hadis",
-    "favorite": "Dodaj u Favorite",
-    "daily": "Hadis Dana",
     "random": "Nasumični Hadis",
     "search": "Pretraži Hadis",
-    "noResults": "Hadis nije pronađen",
-    "loadMore": "Učitaj Više"
+    "loadingBooks": "Učitavanje knjiga…",
+    "loadingHadiths": "Učitavanje hadisa…",
+    "failedToLoad": "Hadisi se nisu učitali.",
+    "explore": "Istraži",
+    "dailyHadith": "Hadis dana",
+    "randomHadith": "Drugi hadis",
+    "history": "Historija",
+    "noBooksAvailable": "Ova zbirka još nije dostupna na vašem jeziku.",
+    "noHadithsFound": "Ovdje još nema hadisa.",
+    "infoNote": "Prikazuju se samo hadisi ocijenjeni kao sahih.",
+    "addToFavorites": "Dodaj u omiljene",
+    "removeFromFavorites": "Ukloni iz omiljenih",
+    "encyclopediaSource": "HadeethEnc.com"
   },
-  
   "tasbeeh": {
     "title": "Brojač Tespiha",
-    "count": "{{count}}",
-    "target": "Cilj: {{target}}",
     "completed": "Završeno!",
     "reset": "Resetiraj",
-    "presets": "Predodređeni",
-    "custom": "Prilagođeni Zikr",
-    "afterPrayer": "Poslije Namaza",
-    "morning": "Jutarnji Zikr",
-    "evening": "Večernji Zikr",
     "history": "Historija",
-    "totalToday": "Današnji Ukupno: {{count}}"
+    "changeDhikr": "Promijeni zikr",
+    "complete": "Sačuvaj",
+    "streak": "Dana zaredom",
+    "tapToCount": "Dodirnite za brojanje",
+    "today": "Danas",
+    "totalDhikr": "Ukupno"
   },
-  
-  "names": {
-    "title": "99 Allahovih Imena",
-    "subtitle": "Esmaul Husna",
-    "name": "Ime",
-    "meaning": "Značenje",
-    "learnMore": "Saznaj Više",
-    "playAudio": "Pokreni Audio"
-  },
-  
   "duas": {
     "title": "Dnevne Dove",
-    "categories": {
-      "morning": "Jutarnje Dove",
-      "evening": "Večernje Dove",
-      "sleep": "Prije Spavanja",
-      "wakeUp": "Pri Buđenju",
-      "food": "Hrana i Piće",
-      "travel": "Putovanje",
-      "mosque": "Džamija",
-      "general": "Opće"
-    },
-    "arabic": "Arapski",
-    "transliteration": "Transliteracija",
-    "translation": "Prijevod",
-    "occasion": "Prilika",
-    "source": "Izvor"
+    "source": "Izvor",
+    "subtitle": "Iz Kur’ana i sunneta",
+    "search": "Pretraži dove",
+    "noResults": "Nijedna dova ne odgovara pretrazi."
   },
-  
   "calendar": {
     "title": "Islamski Kalendar",
-    "hijri": "Hidžretski Kalendar",
-    "gregorian": "Gregorijanski",
-    "today": "Danas",
-    "daysUntil": "{{count}} dana",
     "inDays": "Za {{days}} dana",
-    "holiday": "Praznik",
-    "observance": "Obilježavanje",
-    "historical": "Historijski",
-    "event": "Događaj",
     "importantDates": "Važni Datumi",
     "hijriMonths": "Hidžretski Mjeseci",
     "blessedDays": "Blagoslovljeni Dani",
@@ -348,61 +211,67 @@
       "10": "Ševval",
       "11": "Zul-ka'de",
       "12": "Zul-hidždže"
-    }
+    },
+    "hijriAdjust": "Prilagodba hidžretskog datuma",
+    "hijriAdjustHelp": "Datumi prate kalendar Ummu-l-Kura. Pomjerite ih za dan ako se vaša zajednica razlikuje."
   },
-  
   "settings": {
     "title": "Postavke",
-    "subtitle": "Jezik, izgled i postavke aplikacije",
-    "profile": "Profil",
-    "profileLanguage": "Jezik: {{value}}",
-    "profileTheme": "Tema: {{value}}",
-    "profileLocation": "Lokacija: {{value}}",
-    "notSet": "Nije postavljeno",
     "language": "Jezik",
-    "theme": "Tema",
     "appearance": "Izgled",
-    "themeOptions": {
-      "light": "Svijetla",
-      "dark": "Tamna",
-      "system": "Sistemska"
-    },
     "notifications": "Obavijesti",
     "prayerNotifications": "Obavijesti za Namaz",
-    "dailyReminder": "Dnevni Podsjetnik",
     "location": "Lokacija",
     "locationHelp": "Odaberite najbliži grad za preciznija vremena namaza.",
-    "updateLocation": "Ažuriraj Lokaciju",
-    "useCurrentLocation": "Koristi Trenutnu Lokaciju",
-    "searchCity": "Pretraži grad",
     "calculationMethod": "Metoda Izračuna",
     "calculationMethodHelp": "Prilagodite ovo ako se vremena lokalne džamije razlikuju od podrazumijevanog izračuna.",
-    "moreSection": "Više",
-    "about": "O Aplikaciji",
-    "version": "Verzija",
-    "privacy": "Politika Privatnosti",
-    "terms": "Uslovi Korištenja",
-    "contact": "Kontaktirajte Nas",
-    "rateApp": "Ocijeni Aplikaciju",
-    "share": "Podijeli sa Prijateljima",
     "resetData": "Resetiraj Sve Podatke",
-    "resetButton": "Resetiraj Postavke",
-    "resetWarning": "Ovo će obrisati sav vaš napredak i postavke"
+    "resetTitle": "Izbrisati sve?",
+    "resetBody": "Vaši namazi, napredak u čitanju, oznake, omiljeni i postavke na ovom telefonu bit će izbrisani. To se ne može poništiti.",
+    "resetConfirm": "Izbriši",
+    "reminderSound": "Zvuk podsjetnika",
+    "testSent": "Probni podsjetnik je poslan.",
+    "testNotification": "Pošalji Test Podsjetnik",
+    "themeSystem": "Sistemska",
+    "themeLight": "Svijetla",
+    "themeDark": "Tamna"
   },
-
   "contentNotice": {
     "title": "Napomena O Sadržaju",
     "body": "Značenja i objašnjenja su dati radi razmišljanja i učenja, na osnovu našeg razumijevanja i dostupnih izvora.",
     "verify": "Ako imate bilo kakvu sumnju, molimo provjerite kod pouzdanih učenjaka ili u primarnim islamskim izvorima.",
     "primary": "Arapski tekst i navedeni izvori ostaju primarni."
   },
-  
   "errors": {
-    "network": "Mrežna greška. Molimo provjerite vašu vezu.",
-    "server": "Serverska greška. Molimo pokušajte kasnije.",
-    "location": "Nije moguće dobiti vašu lokaciju.",
-    "permission": "Dozvola odbijena.",
-    "notFound": "Nije pronađeno.",
     "generic": "Nešto je pošlo po zlu. Molimo pokušajte ponovo."
+  },
+  "time": {
+    "hoursMinutes": "{{h}} h {{m}} min",
+    "minutes": "{{m}} min"
+  },
+  "today": {
+    "title": "Danas",
+    "nextPrayer": "Sljedeći namaz",
+    "sunriseNext": "Izlazak sunca",
+    "in": "za {{time}}",
+    "chooseCity": "Odaberite grad",
+    "chooseCityHelp": "Vremena namaza se prikazuju kada odaberete grad.",
+    "tapWhenPrayed": "Dodirnite svjetlo kada klanjate.",
+    "allPrayed": "Svih pet namaza danas. Neka ih Allah primi.",
+    "yesterdayOpen": "Jučer: {{count}} / 5. Dodirnite da dodate naklanjani namaz.",
+    "quranToday": "Kur’an danas",
+    "ayahsOfGoal": "Ajeti: {{count}} / {{goal}}",
+    "goalDone": "Gotovo za danas. Elhamdulillah.",
+    "start": "Počni čitati",
+    "continueAt": "Nastavi: {{surah}}, {{ayah}}",
+    "streak": "Dana zaredom: {{count}}",
+    "dua": "Dova dana",
+    "more": "Više"
+  },
+  "asmaUlHusna": {
+    "title": "Allahova imena",
+    "subtitle": "Esmau-l-husna",
+    "search": "Pretraži ime ili značenje",
+    "noResults": "Nijedno ime ne odgovara pretrazi."
   }
 }

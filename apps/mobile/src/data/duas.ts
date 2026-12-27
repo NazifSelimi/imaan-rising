@@ -563,13 +563,34 @@ export const getLocalizedDuaCategories = (language: SupportedLanguage): DuaCateg
     description: localize(DUA_CATEGORY_COPY[category.id].description, language),
   }));
 
+// Not shown: scholars grade the first, third and fourth weak and the second hasan. The app shows only sahih.
+const NOT_SAHIH = ['eating_2', 'eating_3', 'daily_3', 'daily_4'];
+
+const SOURCES: Record<string, Record<SupportedLanguage, string>> = {
+  Quran: { en: 'Quran', sq: 'Kurani', mk: 'Куран', tr: "Kur'an", de: 'Quran', bs: "Kur'an" },
+  Bukhari: { en: 'Bukhari', sq: 'Buhariu', mk: 'Бухари', tr: 'Buhârî', de: 'Buchari', bs: 'Buharija' },
+  Muslim: { en: 'Muslim', sq: 'Muslimi', mk: 'Муслим', tr: 'Müslim', de: 'Muslim', bs: 'Muslim' },
+  'Abu Dawud': { en: 'Abu Dawud', sq: 'Ebu Davudi', mk: 'Ебу Давуд', tr: 'Ebû Dâvûd', de: 'Abu Dawud', bs: 'Ebu Davud' },
+  'Ibn Majah': { en: 'Ibn Majah', sq: 'Ibën Maxhe', mk: 'Ибн Маџе', tr: 'İbn Mâce', de: 'Ibn Madscha', bs: 'Ibn Madže' },
+  'At-Tirmidhi': { en: 'At-Tirmidhi', sq: 'Tirmidhiu', mk: 'Тирмизи', tr: 'Tirmizî', de: 'At-Tirmidhi', bs: 'Tirmizi' },
+};
+/** "Bukhari & Muslim" and "Quran 43:13" with the names as each language writes them. */
+const localizeSource = (source: string, language: SupportedLanguage) =>
+  source.split(' & ').map((part) => {
+    const [, name = '', verse = ''] = /^(.*?)( \d+:\d+)?$/.exec(part)!;
+    return `${SOURCES[name][language]}${verse}`;
+  }).join(' & ');
+
 export const getLocalizedDuas = (language: SupportedLanguage): (Dua & { category: DuaCategory })[] =>
-  DUAS.map((dua) => ({
+  DUAS.filter((dua) => !NOT_SAHIH.includes(dua.id)).map((dua) => ({
     ...dua,
     translation: localize(DUA_COPY[dua.id].translation, language),
     occasion: localize(DUA_COPY[dua.id].occasion, language),
+    source: dua.source && localizeSource(dua.source, language),
   }));
 
-export const getDuasByCategory = (category: DuaCategory, language: SupportedLanguage = 'en'): Dua[] => {
-  return getLocalizedDuas(language).filter((dua) => dua.category === category);
+/** The same dua all day, a different one tomorrow. */
+export const duaOfTheDay = (dateKey: string, language: SupportedLanguage) => {
+  const duas = getLocalizedDuas(language);
+  return duas[Math.floor(Date.parse(`${dateKey}T00:00:00Z`) / 86400000) % duas.length];
 };

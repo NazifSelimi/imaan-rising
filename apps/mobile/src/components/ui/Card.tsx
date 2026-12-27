@@ -13,7 +13,7 @@ import {
   View,
   TouchableOpacity,
   StyleSheet,
-  ViewStyle,
+  StyleProp, ViewStyle,
 } from 'react-native';
 import { useTheme } from '../../contexts/theme.context';
 
@@ -26,7 +26,7 @@ interface CardProps {
   onPress?: () => void;
   variant?: 'default' | 'elevated' | 'outlined' | 'highlight' | 'muted';
   padding?: 'none' | 'sm' | 'md' | 'lg';
-  style?: ViewStyle;
+  style?: StyleProp<ViewStyle>;
 }
 
 // -----------------------------------------------------------------------------

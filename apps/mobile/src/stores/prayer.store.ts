@@ -1,182 +1,88 @@
 import { create } from 'zustand/index.js';
 import { persist, createJSONStorage } from 'zustand/middleware.js';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { PrayerTimes } from '@/src/types';
-import { STORAGE_KEYS } from '@/src/constants';
+import { STORAGE_KEYS } from '@/src/constants/storage';
+import {
+  completePrayerDays,
+  isPrayerDayComplete,
+  pausedDays,
+  PRAYER_KEYS,
+  streakOf,
+  togglePrayer,
+  type Pause,
+  type PrayerGoals,
+  type PrayerKey,
+  type PrayerLog,
+} from '@/src/lib/core';
 
-export type PrayerName = 'Fajr' | 'Sunrise' | 'Dhuhr' | 'Asr' | 'Maghrib' | 'Isha';
-export const PRAYER_NAMES: PrayerName[] = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
-
-export interface PrayerTracking {
-  fajr: boolean;
-  dhuhr: boolean;
-  asr: boolean;
-  maghrib: boolean;
-  isha: boolean;
+interface PrayerData {
+  log: PrayerLog;
+  /** Prayers the streak watches. All five stay obligatory; this only lets someone build up. */
+  focus: PrayerKey[];
+  goals: PrayerGoals;
+  /** Only for menstruation and postnatal bleeding. Stays on the phone. */
+  pauses: Pause[];
 }
 
-type PrayerHistory = Record<string, PrayerTracking>;
-
-interface PrayerState {
-  todayPrayers: PrayerTimes | null;
-  nextPrayer: PrayerName | null;
-  currentPrayer: PrayerName | null;
-  prayerTracking: PrayerTracking;
-  prayerHistory: PrayerHistory;
-  trackingDate: string;
-  lastCompletedDate: string | null;
-  streak: number;
-  setTodayPrayers: (times: PrayerTimes) => void;
-  setNextPrayer: (prayer: PrayerName | null) => void;
-  setCurrentPrayer: (prayer: PrayerName | null) => void;
-  togglePrayerComplete: (prayer: PrayerName) => void;
-  getTodayStats: () => PrayerTracking;
-  getPrayerStatsForDate: (date: string) => PrayerTracking;
+interface PrayerState extends PrayerData {
+  /** `prayerDay` is the current day of prayer, which lasts until Fajr. */
+  toggle: (dateKey: string, prayer: PrayerKey, prayerDay: string) => void;
+  /** Like toggle, but never unmarks. */
+  markPrayed: (dateKey: string, prayer: PrayerKey, prayerDay: string) => void;
+  setFocus: (focus: PrayerKey[], prayerDay: string) => void;
+  startPause: (today: string) => void;
+  endPause: (today: string) => void;
+  reset: () => void;
 }
 
-const INITIAL_TRACKING: PrayerTracking = {
-  fajr: false,
-  dhuhr: false,
-  asr: false,
-  maghrib: false,
-  isha: false,
-};
-
-const cloneTracking = (tracking?: Partial<PrayerTracking> | null): PrayerTracking => ({
-  ...INITIAL_TRACKING,
-  ...(tracking ?? {}),
-});
-
-const formatLocalDate = (date: Date) => {
-  const year = date.getFullYear();
-  const month = `${date.getMonth() + 1}`.padStart(2, '0');
-  const day = `${date.getDate()}`.padStart(2, '0');
-
-  return `${year}-${month}-${day}`;
-};
-
-const getTodayTrackingDate = () => formatLocalDate(new Date());
-
-const getYesterdayTrackingDate = () => {
-  const yesterday = new Date();
-  yesterday.setDate(yesterday.getDate() - 1);
-  return formatLocalDate(yesterday);
-};
-
-const prayerNameToTrackingKey = (prayer: PrayerName): keyof PrayerTracking | null => {
-  switch (prayer) {
-    case 'Fajr':
-      return 'fajr';
-    case 'Dhuhr':
-      return 'dhuhr';
-    case 'Asr':
-      return 'asr';
-    case 'Maghrib':
-      return 'maghrib';
-    case 'Isha':
-      return 'isha';
-    case 'Sunrise':
-      return null;
-  }
-};
+const INITIAL: PrayerData = { log: {}, focus: [...PRAYER_KEYS], goals: {}, pauses: [] };
 
 export const usePrayerStore = create<PrayerState>()(
   persist(
     (set, get) => ({
-      todayPrayers: null,
-      nextPrayer: null,
-      currentPrayer: null,
-      prayerTracking: INITIAL_TRACKING,
-      prayerHistory: {},
-      trackingDate: getTodayTrackingDate(),
-      lastCompletedDate: null,
-      streak: 0,
-      setTodayPrayers: (times) => set({ todayPrayers: times }),
-      setNextPrayer: (prayer) => set({ nextPrayer: prayer }),
-      setCurrentPrayer: (prayer) => set({ currentPrayer: prayer }),
-      togglePrayerComplete: (prayer) => {
-        const key = prayerNameToTrackingKey(prayer);
-        if (!key) {
-          return;
-        }
-
+      ...INITIAL,
+      toggle: (dateKey, prayer, prayerDay) =>
+        set((state) => ({
+          log: togglePrayer(state.log, dateKey, prayer, prayerDay),
+          goals: state.goals[dateKey] || dateKey > prayerDay ? state.goals : { ...state.goals, [dateKey]: state.focus },
+        })),
+      markPrayed: (dateKey, prayer, prayerDay) => {
+        if (!get().log[dateKey]?.[prayer]) get().toggle(dateKey, prayer, prayerDay);
+      },
+      setFocus: (chosen, prayerDay) =>
         set((state) => {
-          const today = getTodayTrackingDate();
-          const currentTracking =
-            state.trackingDate === today
-              ? state.prayerTracking
-              : cloneTracking(state.prayerHistory[today]);
-
-          const nextTracking = {
-            ...currentTracking,
-            [key]: !currentTracking[key],
-          };
-
-          const previouslyCompleted = Object.values(currentTracking).filter(Boolean).length;
-          const completedCount = Object.values(nextTracking).filter(Boolean).length;
-          const completedAllToday = previouslyCompleted < 5 && completedCount === 5;
-
-          let nextStreak = state.streak;
-          let nextLastCompletedDate = state.lastCompletedDate;
-
-          if (completedAllToday) {
-            nextStreak =
-              state.lastCompletedDate === getYesterdayTrackingDate()
-                ? state.streak + 1
-                : 1;
-            nextLastCompletedDate = today;
-          }
-
-          return {
-            trackingDate: today,
-            prayerTracking: nextTracking,
-            prayerHistory: {
-              ...state.prayerHistory,
-              [today]: nextTracking,
-            },
-            streak: nextStreak,
-            lastCompletedDate: nextLastCompletedDate,
-          };
-        });
-      },
-      getTodayStats: () => {
-        const state = get();
-        const today = getTodayTrackingDate();
-
-        if (state.trackingDate === today) {
-          return state.prayerTracking;
-        }
-
-        const todayTracking = cloneTracking(state.prayerHistory[today]);
-
-        set({
-          prayerTracking: todayTracking,
-          trackingDate: today,
-        });
-
-        return todayTracking;
-      },
-      getPrayerStatsForDate: (date) => {
-        const state = get();
-        const today = getTodayTrackingDate();
-
-        if (date === today) {
-          return state.trackingDate === today
-            ? state.prayerTracking
-            : cloneTracking(state.prayerHistory[date]);
-        }
-
-        return cloneTracking(state.prayerHistory[date]);
-      },
+          const focus = PRAYER_KEYS.filter((key) => chosen.includes(key));
+          if (focus.length === 0) return state;
+          const done = Boolean(state.log[prayerDay]) && isPrayerDayComplete(state.log, prayerDay, state.goals);
+          return { focus, goals: done ? state.goals : { ...state.goals, [prayerDay]: focus } };
+        }),
+      startPause: (today) =>
+        set((state) =>
+          state.pauses.some((pause) => !pause.to) ? state : { pauses: [...state.pauses, { from: today, to: null }] }
+        ),
+      endPause: (today) =>
+        set((state) => ({ pauses: state.pauses.map((pause) => (pause.to ? pause : { ...pause, to: today })) })),
+      reset: () => set(INITIAL),
     }),
     {
       name: STORAGE_KEYS.PRAYER_TRACKER,
       storage: createJSONStorage(() => AsyncStorage),
+      version: 1,
+      migrate: (stored, version) => {
+        if (version >= 1) return stored as PrayerState;
+        const old = (stored ?? {}) as { prayerHistory?: Record<string, Partial<Record<PrayerKey, boolean>>> };
+        const log: PrayerLog = {};
+        for (const [day, prayers] of Object.entries(old.prayerHistory ?? {})) {
+          log[day] = {};
+          for (const key of PRAYER_KEYS) if (prayers?.[key]) log[day][key] = 'prayed';
+        }
+        return { ...INITIAL, log } as PrayerState;
+      },
+      partialize: ({ log, focus, goals, pauses }) => ({ log, focus, goals, pauses }) as PrayerState,
     }
   )
 );
 
-export const useTodayPrayerTimes = () => usePrayerStore((state) => state.todayPrayers);
-export const useQibla = () => null;
-export const usePrayerStreak = () => usePrayerStore((state) => state.streak);
-export const useTodayPrayers = () => usePrayerStore((state) => state.prayerTracking);
+export const prayerStreak = ({ log, goals, pauses }: PrayerData, prayerDay: string) =>
+  streakOf(completePrayerDays(log, goals), prayerDay, pausedDays(pauses, prayerDay));
+export const isPrayerPaused = ({ pauses }: Pick<PrayerData, 'pauses'>) => pauses.some((pause) => !pause.to);

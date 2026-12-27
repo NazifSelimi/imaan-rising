@@ -15,7 +15,7 @@ import {
   Text,
   ActivityIndicator,
   StyleSheet,
-  ViewStyle,
+  StyleProp, ViewStyle,
   TextStyle,
 } from 'react-native';
 import { useTheme } from '../../contexts/theme.context';
@@ -38,8 +38,8 @@ interface ButtonProps {
   fullWidth?: boolean;
   icon?: React.ReactNode;
   iconPosition?: 'left' | 'right';
-  style?: ViewStyle;
-  textStyle?: TextStyle;
+  style?: StyleProp<ViewStyle>;
+  textStyle?: StyleProp<TextStyle>;
 }
 
 const renderButtonIcon = (icon: React.ReactNode, textColor: string) => {
@@ -72,6 +72,8 @@ export function Button({
   textStyle,
 }: ButtonProps) {
   const { colors, isDark } = useTheme();
+  // The brand green is too dark for text on a dark background.
+  const quiet = isDark ? '#8FC3AB' : colors.primary;
 
   // Get variant-specific styles
   const getVariantStyles = (): { container: ViewStyle; text: TextStyle } => {
@@ -104,7 +106,7 @@ export function Button({
             borderColor: colors.primary,
           },
           text: {
-            color: colors.primary,
+            color: quiet,
           },
         };
       case 'ghost':
@@ -114,7 +116,7 @@ export function Button({
             borderWidth: 0,
           },
           text: {
-            color: colors.primary,
+            color: quiet,
           },
         };
       case 'gold':
@@ -186,6 +188,9 @@ export function Button({
 
   return (
     <TouchableOpacity
+      accessibilityRole="button"
+      accessibilityLabel={typeof children === 'string' ? children : undefined}
+      accessibilityState={{ disabled: disabled || loading, busy: loading }}
       onPress={onPress}
       disabled={isDisabled}
       activeOpacity={0.7}
